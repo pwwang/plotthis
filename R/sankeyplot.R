@@ -218,7 +218,6 @@
 #' @importFrom rlang sym syms %||% dots_n
 #' @importFrom dplyr %>% group_by summarise n ungroup mutate add_count
 #' @importFrom tidyr pivot_wider pivot_longer
-#' @importFrom ggnewscale new_scale_fill
 #' @importFrom ggplot2 geom_col scale_fill_manual geom_label after_stat scale_x_discrete scale_y_continuous labs coord_flip
 SankeyPlotAtomic <- function(
     data,
@@ -685,7 +684,7 @@ SankeyPlotAtomic <- function(
                         override.aes = list(alpha = min(nodes_alpha + 0.2, 1))
                     )
                 ) +
-                new_scale_fill()
+                ggnewscale::new_scale_fill()
         }
     }
 
@@ -797,7 +796,7 @@ SankeyPlotAtomic <- function(
             breaks = levels(data[[links_fill_by]]),
             guide = links_guide
         ) +
-        new_scale_fill()
+        ggnewscale::new_scale_fill()
 
     if (identical(nodes_color, ".fill")) {
         p <- p +

@@ -140,7 +140,6 @@
 #' @importFrom dplyr %>% select starts_with
 #' @importFrom ggplot2 scale_color_manual coord_cartesian element_line element_blank labs coord_flip
 #' @importFrom ggplot2 scale_y_reverse coord_flip
-#' @importFrom ggrepel geom_text_repel
 ClustreePlotAtomic <- function(
     data,
     prefix,

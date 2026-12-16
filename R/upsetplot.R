@@ -316,7 +316,6 @@ prepare_upset_data <- function(
 #' @importFrom ggplot2 geom_bar labs guide_colorbar scale_fill_gradientn
 #' @importFrom ggplot2 aes geom_rect geom_point geom_line scale_x_continuous expansion
 #' @importFrom ggplot2 scale_fill_manual scale_color_manual guides element_blank unit
-#' @importFrom ggrepel geom_text_repel
 UpsetPlotAtomic <- function(
     data,
     in_form = "auto",
@@ -390,7 +389,7 @@ UpsetPlotAtomic <- function(
         )
     if (isTRUE(label)) {
         p <- p +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 aes(label = after_stat(!!sym("count"))),
                 stat = "count",
                 colour = label_fg,

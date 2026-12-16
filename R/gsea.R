@@ -251,7 +251,7 @@ GSEASummaryPlot <- function(
     check_columns(data, "Description", force_factor = TRUE)
     data$Description <- droplevels(data$Description)
     # data <- data[order(data$Description), , drop = FALSE]
-    data$Description <- str_wrap(data$Description, width = character_width)
+    data$Description <- stringr::str_wrap(data$Description, width = character_width)
     data$Description <- factor(
         data$Description,
         levels = unique(data$Description)
@@ -734,7 +734,7 @@ GSEAPlotAtomic <- function(
                 mapping = aes(y = !!sym("runningScore")),
                 color = "black"
             ) +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 data = df_gene,
                 mapping = aes(
                     y = !!sym("runningScore"),

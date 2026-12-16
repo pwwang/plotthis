@@ -909,7 +909,7 @@ BoxViolinPlotAtomic <- function(
     # when base is none, boxes are added as base
     if (isTRUE(add_box) && !base %in% c("none", "bar")) {
         p <- p +
-            new_scale_fill() +
+            ggnewscale::new_scale_fill() +
             geom_boxplot(
                 position = position_dodge(
                     width = 0.9,

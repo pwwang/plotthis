@@ -678,7 +678,7 @@ VolcanoPlotAtomic <- function(
             )
         }
         p <- p +
-            new_scale_color() +
+            ggnewscale::new_scale_color() +
             geom_vline(
                 data = vline_df,
                 mapping = aes(
@@ -723,7 +723,7 @@ VolcanoPlotAtomic <- function(
             )
         }
         p <- p +
-            new_scale_color() +
+            ggnewscale::new_scale_color() +
             geom_hline(
                 data = hline_df,
                 mapping = aes(
@@ -757,7 +757,7 @@ VolcanoPlotAtomic <- function(
 
     p <- p +
         geom_vline(xintercept = 0, color = "grey80", linetype = 2) +
-        geom_text_repel(
+        ggrepel::geom_text_repel(
             data = pos_data[pos_data$.show_label, , drop = FALSE],
             aes(label = !!sym(".label")),
             nudge_x = pos_x_nudge,
@@ -769,7 +769,7 @@ VolcanoPlotAtomic <- function(
             segment.color = "grey40",
             max.overlaps = 100
         ) +
-        geom_text_repel(
+        ggrepel::geom_text_repel(
             data = neg_data[neg_data$.show_label, , drop = FALSE],
             aes(label = !!sym(".label")),
             nudge_x = neg_x_nudge,

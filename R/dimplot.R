@@ -859,7 +859,6 @@ DimPlotAtomic3D <- function(
 #' @importFrom tidyr pivot_longer
 #' @importFrom ggplot2 scale_linewidth_continuous geom_density_2d stat_density_2d geom_hex
 #' @importFrom ggplot2 ggplotGrob theme_void as_labeller stat_summary_hex
-#' @importFrom cowplot get_plot_component
 DimPlotAtomic <- function(
     data,
     dims = 1:2,
@@ -1328,8 +1327,8 @@ DimPlotAtomic <- function(
                 values = colors[names(labels_tb)],
                 guide = "none"
             ) +
-            new_scale_fill() +
-            new_scale_color()
+            ggnewscale::new_scale_fill() +
+            ggnewscale::new_scale_color()
     }
 
     ## Adding the graph/network
@@ -1450,7 +1449,7 @@ DimPlotAtomic <- function(
                     show.legend = FALSE
                 ) +
                 scale_fill_gradientn(name = "Density", colours = filled_color) +
-                new_scale_fill()
+                ggnewscale::new_scale_fill()
         } else {
             p <- p +
                 geom_density_2d(
@@ -1869,7 +1868,7 @@ DimPlotAtomic <- function(
         }
     }
     # There may be warnings about fonts, but we don't care here
-    legend_base <- suppressWarnings(get_plot_component(
+    legend_base <- suppressWarnings(cowplot::get_plot_component(
         p +
             theme_this(
                 legend.position = "bottom",
@@ -1987,7 +1986,7 @@ DimPlotAtomic <- function(
         )
 
         suppressMessages({
-            legend_list$lineages <- suppressWarnings(get_plot_component(
+            legend_list$lineages <- suppressWarnings(cowplot::get_plot_component(
                 ggplot() +
                     lineage_layers +
                     theme_this(
@@ -2000,7 +1999,7 @@ DimPlotAtomic <- function(
 
         p <- suppressWarnings({
             p +
-                new_scale_color() +
+                ggnewscale::new_scale_color() +
                 lineage_layers +
                 ggplot2::theme(legend.position = "none")
         })
@@ -2059,8 +2058,8 @@ DimPlotAtomic <- function(
         )
         velocity_scales <- attr(velocity_layers, "scales")
         if (!is.null(velocity_scales) && "color" %in% velocity_scales) {
-            p <- p + new_scale_color() + velocity_layers
-            legend_list$velocity <- suppressWarnings(get_plot_component(
+            p <- p + ggnewscale::new_scale_color() + velocity_layers
+            legend_list$velocity <- suppressWarnings(cowplot::get_plot_component(
                 ggplot() +
                     velocity_layers +
                     theme_this(
@@ -2135,7 +2134,7 @@ DimPlotAtomic <- function(
             )
         }
         p <- p + stat_plot_list
-        legend_list$stat_by <- suppressWarnings(get_plot_component(
+        legend_list$stat_by <- suppressWarnings(cowplot::get_plot_component(
             stat_plots[[coord_df[i, group_by]]] +
                 ggplot2::theme(legend.position = "bottom"),
             "guide-box-bottom"
@@ -2174,7 +2173,7 @@ DimPlotAtomic <- function(
                     color = label_pt_color,
                     size = label_pt_size
                 ) +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     data = label_df,
                     aes(
                         x = !!sym(dims[1]),
@@ -2192,7 +2191,7 @@ DimPlotAtomic <- function(
                 )
         } else {
             p <- p +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     data = label_df,
                     aes(
                         x = !!sym(dims[1]),

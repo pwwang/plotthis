@@ -341,7 +341,6 @@
 #'  \code{column_name_annotation}, \code{column_name_legend} — set
 #'  \code{row_annotation = list(.row = list(params = FALSE))} /
 #'  \code{column_annotation = list(.col = list(params = FALSE))}.
-#' @importFrom circlize colorRamp2
 #' @importFrom dplyr group_by across ungroup %>% all_of summarise first everything group_map
 #' @importFrom tidyr pivot_longer pivot_wider unite expand_grid
 #' @importFrom ggplot2 ggplotGrob theme_void
@@ -667,7 +666,7 @@ HeatmapAtomic <- function(
                 upper <- upper + upper * 1e-3
             }
         }
-        colorRamp2(
+        circlize::colorRamp2(
             seq(lower, upper, length = 100),
             palette_this(
                 palette = palette,
