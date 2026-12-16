@@ -382,7 +382,7 @@ EnrichMapAtomic <- function(
             reframe(keyword = paste0(!!sym("keyword"), collapse = "/")) %>%
             as.data.frame()
         rownames(df_keyword1) <- as.character(df_keyword1$clusters)
-        df_keyword1$keyword <- str_wrap(
+        df_keyword1$keyword <- stringr::str_wrap(
             df_keyword1$keyword,
             width = character_width
         )
@@ -395,7 +395,7 @@ EnrichMapAtomic <- function(
         # if (label == "term") {
         df_nodes$Description <- paste0(
             "- ",
-            str_wrap(df_nodes$Description, width = character_width, exdent = 2)
+            stringr::str_wrap(df_nodes$Description, width = character_width, exdent = 2)
         )
         # }
         df_keyword1 <- df_nodes %>%
@@ -434,7 +434,7 @@ EnrichMapAtomic <- function(
         as.data.frame()
 
     rownames(df_keyword2) <- as.character(df_keyword2$clusters)
-    df_keyword2$keyword <- str_wrap(
+    df_keyword2$keyword <- stringr::str_wrap(
         df_keyword2$keyword,
         width = character_width
     )
@@ -745,7 +745,7 @@ EnrichNetworkAtomic <- function(
     }
 
     data$metric <- -log10(data[[metric]])
-    data$Description <- str_wrap(data$Description, width = character_width)
+    data$Description <- stringr::str_wrap(data$Description, width = character_width)
     data$Description <- factor(
         data$Description,
         levels = unique(data$Description)
@@ -891,7 +891,7 @@ EnrichNetworkAtomic <- function(
             shape = 21,
             key_glyph = draw_key_cust
         ) +
-        geom_text_repel(
+        ggrepel::geom_text_repel(
             data = df_nodes[df_nodes$class == "term", ],
             aes(x = !!sym("dim1"), y = !!sym("dim2"), label = !!sym("label")),
             fontface = "bold",

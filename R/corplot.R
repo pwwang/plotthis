@@ -455,7 +455,7 @@ CorPlotAtomic <- function(
             linewidth = smooth_width,
             alpha = 0.5
         ) +
-        geom_text_repel(
+        ggrepel::geom_text_repel(
             data = annodata,
             parse = TRUE,
             hjust = 0,
@@ -920,7 +920,6 @@ CorPlot <- function(
 #'  attributes (in inches) attached.
 #' @importFrom ggplot2 waiver geom_tile element_blank scale_fill_gradientn guide_colorbar scale_x_continuous
 #' @importFrom ggplot2 geom_line scale_y_continuous
-#' @importFrom ggrepel geom_text_repel
 #' @importFrom patchwork wrap_plots plot_layout plot_annotation
 #' @keywords internal
 CorPairsPlotAtomic <- function(
@@ -1220,7 +1219,7 @@ CorPairsPlotAtomic <- function(
                 aes(x = i, y = j, fill = corr)
             ) +
                 geom_tile(width = 1, height = 1) +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     mapping = aes(label = glue(cor_format)),
                     segment.color = "transparent",
                     force = 0,

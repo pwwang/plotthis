@@ -92,7 +92,6 @@
 #' @importFrom tidyr complete
 #' @importFrom ggplot2 aes geom_bar geom_text scale_fill_manual labs scale_x_discrete scale_y_continuous guide_legend guide_colorbar
 #' @importFrom ggplot2 element_line waiver coord_flip scale_color_manual guide_legend coord_cartesian
-#' @importFrom ggrepel geom_text_repel
 #' @importFrom scales rescale
 BarPlotSingle <- function(
     data,
@@ -303,7 +302,7 @@ BarPlotSingle <- function(
 
         if (!isTRUE(flip)) {
             p <- p +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     data = label_data,
                     mapping = aes(label = !!sym(".label")),
                     color = label_fg,
@@ -853,7 +852,7 @@ BarPlotGrouped <- function(
             )
 
             p <- p +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     data = label_data,
                     mapping = aes(label = !!sym(".label")),
                     color = label_fg,
@@ -872,7 +871,7 @@ BarPlotGrouped <- function(
                 yr * label_nudge * ifelse(label_data$.sign, 1, -1)
 
             p <- p +
-                geom_text_repel(
+                ggrepel::geom_text_repel(
                     data = label_data,
                     mapping = aes(label = !!sym(".label")),
                     color = label_fg,
@@ -1659,8 +1658,6 @@ BarPlot <- function(
 #' @return A \code{ggplot} object, possibly faceted, with \code{height}
 #'  and \code{width} attributes (in inches) attached.
 #' @keywords internal
-#' @importFrom stringr str_wrap
-#' @importFrom forcats fct_relabel
 #' @importFrom dplyr .data
 #' @importFrom ggplot2 aes geom_vline geom_col geom_text scale_fill_manual labs scale_y_discrete scale_alpha_continuous
 #' @importFrom ggplot2 scale_alpha_continuous guide_none guide_legend
@@ -1849,7 +1846,7 @@ SplitBarPlotAtomic <- function(
         data[[y]] <- factor(data[[y]], levels = ordered_levels)
     }
     data <- process_keep_na_empty(data, keep_na, keep_empty)
-    data[[y]] <- fct_relabel(data[[y]], str_wrap, width = max_charwidth)
+    data[[y]] <- forcats::fct_relabel(data[[y]], stringr::str_wrap, width = max_charwidth)
 
     # true: unused levels are kept on Y axis
     # false: unused levels are dropped

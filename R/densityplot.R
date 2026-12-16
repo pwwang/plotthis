@@ -127,7 +127,6 @@
 #'   Only applies when `type = "histogram"` and `use_trend` or `add_trend` is
 #'   active.
 #' @importFrom utils getFromNamespace
-#' @importFrom zoo na.approx
 #' @importFrom ggplot2 geom_density scale_fill_manual labs theme geom_histogram coord_flip waiver
 #' @importFrom ggplot2 scale_color_manual scale_x_continuous scale_y_continuous stat_bin
 #' @keywords internal
@@ -339,7 +338,7 @@ DensityHistoPlotAtomic <- function(
                                 )
                                 y <- ytrans_obj$transform(y)
                                 y <- split(y, !!sym("..group.."))
-                                y <- unlist(lapply(y, na.approx, na.rm = FALSE))
+                                y <- unlist(lapply(y, zoo::na.approx, na.rm = FALSE))
                                 ytrans_obj$inverse(y)
                             })
                         ),

@@ -281,7 +281,6 @@
 #' @importFrom dplyr mutate ungroup first
 #' @importFrom ggplot2 geom_point labs theme element_line element_text coord_flip
 #' @importFrom ggplot2 position_jitterdodge scale_fill_manual scale_color_manual scale_y_continuous scale_size_area guide_legend guide_colorbar
-#' @importFrom ggrepel geom_text_repel
 JitterPlotAtomic <- function(
     data,
     x,
@@ -864,7 +863,7 @@ JitterPlotAtomic <- function(
     # Labels layer
     if (any(data$.show_label)) {
         p <- p +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 data = data[data$.show_label, , drop = FALSE],
                 mapping = aes(
                     x = !!sym(".x_jittered"),

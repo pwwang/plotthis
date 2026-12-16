@@ -83,7 +83,6 @@
 #' @importFrom dplyr lead if_else mutate %>% group_by summarise n
 #' @importFrom tidyr complete
 #' @importFrom ggplot2 coord_polar geom_col scale_fill_manual labs element_blank guide_legend
-#' @importFrom ggrepel geom_label_repel
 PieChartAtomic <- function(
     data,
     x,
@@ -259,7 +258,7 @@ PieChartAtomic <- function(
 
     if (!is.null(label)) {
         p <- p +
-            geom_label_repel(
+            ggrepel::geom_label_repel(
                 aes(
                     y = !!sym("pos"),
                     label = ifelse(

@@ -311,8 +311,6 @@
 #' @importFrom dplyr %>% rename relocate
 #' @importFrom ggplot2 aes geom_point scale_x_continuous scale_y_continuous
 #' @importFrom ggplot2 scale_size_continuous guide_legend
-#' @importFrom ggrepel geom_text_repel
-#' @importFrom ggnewscale new_scale_color
 NetworkAtomic <- function(
     links,
     nodes = NULL,
@@ -716,8 +714,8 @@ NetworkAtomic <- function(
                     reverse = palreverse
                 )
             ) +
-            new_scale_fill() +
-            new_scale_color()
+            ggnewscale::new_scale_fill() +
+            ggnewscale::new_scale_color()
     }
 
     ## Combine link layer
@@ -860,7 +858,7 @@ NetworkAtomic <- function(
     ## NODE LABELS
     if (isTRUE(add_label)) {
         p <- p +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 data = df_nodes,
                 mapping = aes(
                     x = !!sym("x"),
