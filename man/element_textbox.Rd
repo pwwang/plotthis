@@ -67,7 +67,7 @@ element_textbox(
 \item{linetype}{Line type of the enclosing box (like \code{lty} in base R)}
 
 \item{linewidth}{Line width of the enclosing box (measured in mm, just like \code{size} in
-\code{\link[ggplot2:element]{ggplot2::element_line()}}).}
+\code{\link[ggplot2:element_line]{ggplot2::element_line()}}).}
 
 \item{hjust}{Horizontal justification}
 
@@ -94,7 +94,7 @@ Set to NULL to impose neither a minimum nor a maximum.}
 
 \item{debug}{Not implemented.}
 
-\item{inherit.blank}{See \code{\link[ggplot2:element]{ggplot2::margin()}} for details.}
+\item{inherit.blank}{See \code{\link[ggplot2:margin]{ggplot2::margin()}} for details.}
 
 \item{element}{A theme element created by \code{\link[=element_textbox]{element_textbox()}}.}
 

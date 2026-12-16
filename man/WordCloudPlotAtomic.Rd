@@ -82,7 +82,7 @@ out. Default: \code{2}.}
 
 \item{word_size}{A numeric vector of length 2 specifying the range of font
 sizes (in mm) for the words. Passed to \code{scale_size(range =
- word_size)}. Default: \code{c(2, 8)}.}
+word_size)}. Default: \code{c(2, 8)}.}
 
 \item{top_words}{A numeric value specifying the maximum number of words to
 display, selected by highest score. Default: \code{100}.}

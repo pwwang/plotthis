@@ -17,7 +17,6 @@ URL: https://github.com/pwwang/plotthis
 BugReports:
     https://github.com/pwwang/plotthis/issues
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Depends:
     R (>= 4.2.0)
 Imports:
@@ -75,3 +74,4 @@ Suggests:
 LazyData: true
 Additional_repositories: https://bioconductor.org/packages/release/bioc
 Config/Needs/website: rmarkdown
+Config/roxygen2/version: 8.1.0
