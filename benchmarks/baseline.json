@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "package": "plotthis",
+  "task": "t_1af1406c",
+  "generated_at": "2026-12-16T00:52:26-0700",
+  "git": {
+    "base_ref": "origin/master",
+    "working_branch": "opt/aggressive-optimization"
+  },
+  "environment": {
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "platform": "x86_64-conda-linux-gnu",
+    "cpu_count": 32,
+    "rscript": "/home/pwwang/miniconda3/lib/R/bin/Rscript"
+  },
+  "cold_load": {
+    "command": "Rscript --vanilla -e '.libPaths(c(<templib>, .libPaths())); invisible(loadNamespace(\"plotthis\"))'",
+    "runs": 5,
+    "startup_seconds": {
+      "median": 0.181999999999999,
+      "min": 0.178000000000001,
+      "max": 0.189,
+      "runs": [0.178000000000001, 0.189, 0.181999999999999, 0.18, 0.182]
+    },
+    "load_seconds": {
+      "median": 0.826000000000001,
+      "min": 0.744999999999999,
+      "max": 0.858000000000001,
+      "runs": [0.81, 0.826000000000001, 0.832000000000001, 0.858000000000001, 0.744999999999999]
+    },
+    "delta_seconds": 0.644000000000002
+  },
+  "pure_call": {
+    "description": "theme_this() with default arguments (theme built on every call)",
+    "expr": "theme_this()",
+    "first_seconds": 0.004,
+    "repeat_median_seconds": 0.004,
+    "repeat_min_seconds": 0.002,
+    "repeat_max_seconds": 0.007,
+    "repeats": [0.004, 0.003, 0.007, 0.004, 0.004, 0.003, 0.004, 0.003, 0.002],
+    "first_over_repeat": 1
+  }
+}
