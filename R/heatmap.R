@@ -131,7 +131,15 @@
 #'  \code{legend} field for at least one cell.
 #' @param mark A function to compute mark symbols when
 #'  \code{cell_type = "mark"} (or \code{"label+mark"}).  Same dispatch
-#'  contract as \code{label}.
+#'  contract as \code{label}.  The returned mark string must be a
+#'  supported mark type: the primitives \code{-}, \code{|}, \code{+},
+#'  \code{/}, \code{\\}, \code{x}, \code{o}, \code{()}, \code{<>} and
+#'  \code{\{\}}.  A primitive can be wrapped in \code{[]}, \code{()},
+#'  \code{<>} or \code{\{\}} to add a border shape, and wrappers can be
+#'  nested, for example \code{"[x]"}, \code{"(o)"}, \code{"<+>"} or
+#'  \code{"[(|)]"}.  \code{"*"} is not a valid mark type.  See the
+#'  \strong{Supported mark types} section of
+#'  \code{\link{HeatmapAtomic}} for the full list of combinations.
 #' @param mark_size Default mark stroke width (\code{lwd}) in pt (fallback).
 #' @param mark_color Default mark colour (fallback).
 #' @param mark_name Legend title for the mark colour scale.
