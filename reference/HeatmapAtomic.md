@@ -220,15 +220,7 @@ HeatmapAtomic(
 - mark:
 
   A function to compute mark symbols when `cell_type = "mark"` (or
-  `"label+mark"`). Same dispatch contract as `label`. The returned mark
-  string must be a supported mark type: the primitives `-`, `|`, `+`,
-  `/`, `\`, `x`, `o`, `()`, `<>` and
-  [`{}`](https://rdrr.io/r/base/Paren.html). A primitive can be wrapped
-  in `[]`, `()`, `<>` or [`{}`](https://rdrr.io/r/base/Paren.html) to
-  add a border shape, and wrappers can be nested, for example `"[x]"`,
-  `"(o)"`, `"<+>"` or `"[(|)]"`. `"*"` is not a valid mark type. See the
-  **Supported mark types** section of `HeatmapAtomic` for the full list
-  of combinations.
+  `"label+mark"`). Same dispatch contract as `label`.
 
 - mark_color:
 
