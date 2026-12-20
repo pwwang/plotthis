@@ -272,7 +272,6 @@
 #' @importFrom dplyr %>% group_by summarise n first
 #' @importFrom ggplot2 geom_point scale_y_discrete scale_size_area scale_fill_gradientn scale_color_gradientn labs
 #' @importFrom ggplot2 coord_flip guide_colorbar guide_legend guides guide_none scale_size geom_segment
-#' @importFrom ggnewscale new_scale_color
 #' @importFrom scales alpha rescale
 #' @importFrom ggplot2 waiver
 DotPlotAtomic <- function(
@@ -586,7 +585,7 @@ DotPlotAtomic <- function(
                 na.value = "grey80",
                 guide = "none"
             ) +
-            new_scale_color()
+            ggnewscale::new_scale_color()
     }
     if (is.numeric(size_by)) {
         if (isTRUE(border_color)) {

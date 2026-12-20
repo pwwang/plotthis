@@ -447,7 +447,6 @@ get_cutoffs_data <- function(
 #' @keywords internal
 #' @importFrom dplyr mutate summarise pull
 #' @importFrom tidyr unite pivot_longer separate
-#' @importFrom ggrepel geom_text_repel
 #' @importFrom ggplot2 geom_abline scale_color_manual scale_x_reverse scale_x_continuous scale_y_continuous waiver
 #' @importFrom ggplot2 geom_text labs
 ROCCurveAtomic <- function(
@@ -644,7 +643,7 @@ ROCCurveAtomic <- function(
                 size = cutoffs_pt_size,
                 stroke = cutoffs_pt_stroke
             ) +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 data = cutoffs_df,
                 aes(label = !!sym("label"), x = !!sym("x"), y = !!sym("y")),
                 inherit.aes = FALSE,

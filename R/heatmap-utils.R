@@ -2754,7 +2754,7 @@ anno_simple <- function(
     }
     # add legend
     if (is_cont) {
-        col_fun <- colorRamp2(
+        col_fun <- circlize::colorRamp2(
             seq(min(x), max(x), length = 100),
             palette_this(palette = palette, palcolor = palcolor, alpha = alpha)
         )

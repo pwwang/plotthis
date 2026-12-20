@@ -1,3 +1,20 @@
+theme_cache <- new.env(parent = emptyenv())
+
+theme_cached <- function(key, compute) {
+    h <- tryCatch(rlang::hash(key), error = function(e) NULL)
+    if (!is.null(h)) {
+        entry <- theme_cache[[h]]
+        if (!is.null(entry) && identical(entry$key, key)) {
+            return(entry$value)
+        }
+    }
+    value <- compute()
+    if (!is.null(h)) {
+        theme_cache[[h]] <- list(key = key, value = value)
+    }
+    value
+}
+
 #' A ggplot2 theme and palettes for plotthis
 #' Borrowed from the `theme_this` function in the `SCP` pipeline
 #'
@@ -28,70 +45,7 @@ theme_this <- function(
     base_size <- base_size %||% getOption("theme_this.base_size", 12)
     font_family <- font_family %||% getOption("theme_this.font_family")
     text_size_scale <- base_size / 12
-    args1 <- list(
-        aspect.ratio = aspect.ratio,
-        text = element_text(
-            size = 12 * text_size_scale,
-            family = font_family,
-            color = "black"
-        ),
-        plot.title = element_text(
-            size = 14 * text_size_scale,
-            family = font_family,
-            colour = "black",
-            vjust = 1
-        ),
-        plot.subtitle = element_text(
-            size = 13 * text_size_scale,
-            family = font_family,
-            hjust = 0,
-            margin = margin(b = 3)
-        ),
-        plot.background = element_rect(fill = "white", color = "white"),
-        plot.margin = margin(10, 10, 10, 10),
-        axis.line = element_blank(),
-        axis.title = element_text(
-            size = 13 * text_size_scale,
-            family = font_family,
-            colour = "black"
-        ),
-        axis.text = element_text(
-            size = 12 * text_size_scale,
-            family = font_family,
-            colour = "black"
-        ),
-        strip.text = element_text(
-            size = 12.5 * text_size_scale,
-            family = font_family,
-            colour = "black",
-            hjust = 0.5,
-            margin = margin(3, 3, 3, 3)
-        ),
-        strip.background = element_rect(fill = "transparent", linetype = 0),
-        strip.switch.pad.grid = unit(-1, "pt"),
-        strip.switch.pad.wrap = unit(-1, "pt"),
-        strip.placement = "outside",
-        legend.title = element_text(
-            size = 12 * text_size_scale,
-            family = font_family,
-            colour = "black",
-            hjust = 0
-        ),
-        legend.text = element_text(
-            size = 11 * text_size_scale,
-            family = font_family,
-            colour = "black"
-        ),
-        legend.key = element_rect(fill = "transparent", color = "transparent"),
-        legend.key.size = unit(10, "pt"),
-        legend.background = element_blank(),
-        panel.background = element_rect(fill = "white", color = "white"),
-        panel.border = element_rect(
-            fill = "transparent",
-            colour = "black",
-            linewidth = 1
-        )
-    )
+    force(aspect.ratio)
     args2 <- as.list(match.call())[-1]
     call.envir <- parent.frame(1)
     args2 <- lapply(args2, function(arg) {
@@ -103,11 +57,93 @@ theme_this <- function(
             arg
         }
     })
-    for (n in names(args2)) {
-        args1[[n]] <- args2[[n]]
-    }
-    args <- args1[names(args1) %in% formalArgs(theme)]
-    do_call(what = theme, args = args)
+    key <- list(
+        aspect.ratio = aspect.ratio,
+        base_size = base_size,
+        font_family = font_family,
+        dots = args2,
+        options = list(
+            theme_this.base_size = getOption("theme_this.base_size", 12),
+            theme_this.font_family = getOption("theme_this.font_family")
+        )
+    )
+    theme_cached(key, function() {
+        args1 <- list(
+            aspect.ratio = aspect.ratio,
+            text = element_text(
+                size = 12 * text_size_scale,
+                family = font_family,
+                color = "black"
+            ),
+            plot.title = element_text(
+                size = 14 * text_size_scale,
+                family = font_family,
+                colour = "black",
+                vjust = 1
+            ),
+            plot.subtitle = element_text(
+                size = 13 * text_size_scale,
+                family = font_family,
+                hjust = 0,
+                margin = margin(b = 3)
+            ),
+            plot.background = element_rect(fill = "white", color = "white"),
+            plot.margin = margin(10, 10, 10, 10),
+            axis.line = element_blank(),
+            axis.title = element_text(
+                size = 13 * text_size_scale,
+                family = font_family,
+                colour = "black"
+            ),
+            axis.text = element_text(
+                size = 12 * text_size_scale,
+                family = font_family,
+                colour = "black"
+            ),
+            strip.text = element_text(
+                size = 12.5 * text_size_scale,
+                family = font_family,
+                colour = "black",
+                hjust = 0.5,
+                margin = margin(3, 3, 3, 3)
+            ),
+            strip.background = element_rect(
+                fill = "transparent",
+                linetype = 0
+            ),
+            strip.switch.pad.grid = unit(-1, "pt"),
+            strip.switch.pad.wrap = unit(-1, "pt"),
+            strip.placement = "outside",
+            legend.title = element_text(
+                size = 12 * text_size_scale,
+                family = font_family,
+                colour = "black",
+                hjust = 0
+            ),
+            legend.text = element_text(
+                size = 11 * text_size_scale,
+                family = font_family,
+                colour = "black"
+            ),
+            legend.key = element_rect(
+                fill = "transparent",
+                color = "transparent"
+            ),
+            legend.key.size = unit(10, "pt"),
+            legend.background = element_blank(),
+            panel.background = element_rect(fill = "white", color = "white"),
+            panel.border = element_rect(
+                fill = "transparent",
+                colour = "black",
+                linewidth = 1
+            )
+        )
+        for (n in names(args2)) {
+            args1[[n]] <- args2[[n]]
+        }
+        args <- args1[names(args1) %in% formalArgs(theme)]
+        do_call(what = theme, args = args)
+    })
 }
 
 #' Blank theme
@@ -142,25 +178,6 @@ theme_blank <- function(
     lab_size = 12,
     ...
 ) {
-    args1 <- list(
-        panel.border = element_blank(),
-        panel.grid = element_blank(),
-        axis.title = element_blank(),
-        axis.line = element_blank(),
-        axis.ticks = element_blank(),
-        axis.text = element_blank(),
-        legend.background = element_blank(),
-        legend.box.margin = margin(0, 0, 0, 0),
-        legend.margin = margin(0, 0, 0, 0),
-        legend.key.size = unit(10, "pt"),
-        plot.margin = margin(
-            lab_size + 2,
-            lab_size + 2,
-            lab_size + 2,
-            lab_size + 2,
-            unit = "points"
-        )
-    )
     args2 <- as.list(match.call())[-1]
     call.envir <- parent.frame(1)
     args2 <- lapply(args2, function(arg) {
@@ -172,56 +189,90 @@ theme_blank <- function(
             arg
         }
     })
-    for (n in names(args2)) {
-        args1[[n]] <- args2[[n]]
-    }
-    args <- args1[names(args1) %in% formalArgs(theme)]
-    out <- do_call(
-        what = theme,
-        args = args
+    key <- list(
+        add_coord = add_coord,
+        xlen_npc = xlen_npc,
+        ylen_npc = ylen_npc,
+        xlab = xlab,
+        ylab = ylab,
+        lab_size = lab_size,
+        dots = args2,
+        options = list(
+            theme_this.base_size = getOption("theme_this.base_size", 12),
+            theme_this.font_family = getOption("theme_this.font_family")
+        )
     )
-    if (isTRUE(add_coord)) {
-        g <- grobTree(gList(
-            linesGrob(
-                x = unit(c(0, xlen_npc), "npc"),
-                y = unit(c(0, 0), "npc"),
-                arrow = arrow(length = unit(0.02, "npc")),
-                gp = gpar(lwd = 2)
-            ),
-            textGrob(
-                label = xlab,
-                x = unit(0, "npc"),
-                y = unit(0, "npc"),
-                vjust = 4 / 3,
-                hjust = 0,
-                gp = gpar(fontsize = lab_size)
-            ),
-            linesGrob(
-                x = unit(c(0, 0), "npc"),
-                y = unit(c(0, ylen_npc), "npc"),
-                arrow = arrow(length = unit(0.02, "npc")),
-                gp = gpar(lwd = 2)
-            ),
-            textGrob(
-                label = ylab,
-                x = unit(0, "npc"),
-                y = unit(0, "npc"),
-                vjust = -2 / 3,
-                hjust = 0,
-                rot = 90,
-                gp = gpar(fontsize = lab_size)
+    theme_cached(key, function() {
+        args1 <- list(
+            panel.border = element_blank(),
+            panel.grid = element_blank(),
+            axis.title = element_blank(),
+            axis.line = element_blank(),
+            axis.ticks = element_blank(),
+            axis.text = element_blank(),
+            legend.background = element_blank(),
+            legend.box.margin = margin(0, 0, 0, 0),
+            legend.margin = margin(0, 0, 0, 0),
+            legend.key.size = unit(10, "pt"),
+            plot.margin = margin(
+                lab_size + 2,
+                lab_size + 2,
+                lab_size + 2,
+                lab_size + 2,
+                unit = "points"
             )
-        ))
-        return(list(
-            list(annotation_custom(g)),
-            list(theme_this() + out),
-            list(coord_cartesian(clip = "off"))
-        ))
-    } else {
-        return(list(
-            list(theme_this() + out)
-        ))
-    }
+        )
+        for (n in names(args2)) {
+            args1[[n]] <- args2[[n]]
+        }
+        args <- args1[names(args1) %in% formalArgs(theme)]
+        out <- do_call(
+            what = theme,
+            args = args
+        )
+        if (isTRUE(add_coord)) {
+            g <- grobTree(gList(
+                linesGrob(
+                    x = unit(c(0, xlen_npc), "npc"),
+                    y = unit(c(0, 0), "npc"),
+                    arrow = arrow(length = unit(0.02, "npc")),
+                    gp = gpar(lwd = 2)
+                ),
+                textGrob(
+                    label = xlab,
+                    x = unit(0, "npc"),
+                    y = unit(0, "npc"),
+                    vjust = 4 / 3,
+                    hjust = 0,
+                    gp = gpar(fontsize = lab_size)
+                ),
+                linesGrob(
+                    x = unit(c(0, 0), "npc"),
+                    y = unit(c(0, ylen_npc), "npc"),
+                    arrow = arrow(length = unit(0.02, "npc")),
+                    gp = gpar(lwd = 2)
+                ),
+                textGrob(
+                    label = ylab,
+                    x = unit(0, "npc"),
+                    y = unit(0, "npc"),
+                    vjust = -2 / 3,
+                    hjust = 0,
+                    rot = 90,
+                    gp = gpar(fontsize = lab_size)
+                )
+            ))
+            return(list(
+                list(annotation_custom(g)),
+                list(theme_this() + out),
+                list(coord_cartesian(clip = "off"))
+            ))
+        } else {
+            return(list(
+                list(theme_this() + out)
+            ))
+        }
+    })
 }
 
 #' Box theme
@@ -253,29 +304,6 @@ theme_box <- function(
     lab_size = 12,
     ...
 ) {
-    args1 <- list(
-        panel.border = element_rect(
-            fill = "transparent",
-            colour = "black",
-            linewidth = 1
-        ),
-        panel.grid = element_blank(),
-        axis.title = element_blank(),
-        axis.line = element_blank(),
-        axis.ticks = element_blank(),
-        axis.text = element_blank(),
-        legend.background = element_blank(),
-        legend.box.margin = margin(0, 0, 0, 0),
-        legend.margin = margin(0, 0, 0, 0),
-        legend.key.size = unit(10, "pt"),
-        plot.margin = margin(
-            lab_size + 2,
-            lab_size + 2,
-            lab_size + 2,
-            lab_size + 2,
-            unit = "points"
-        )
-    )
     args2 <- as.list(match.call())[-1]
     call.envir <- parent.frame(1)
     args2 <- lapply(args2, function(arg) {
@@ -287,18 +315,55 @@ theme_box <- function(
             arg
         }
     })
-    for (n in names(args2)) {
-        args1[[n]] <- args2[[n]]
-    }
-    args <- args1[names(args1) %in% formalArgs(theme)]
-    out <- do_call(
-        what = theme,
-        args = args
+    key <- list(
+        xlen_npc = xlen_npc,
+        ylen_npc = ylen_npc,
+        xlab = xlab,
+        ylab = ylab,
+        lab_size = lab_size,
+        dots = args2,
+        options = list(
+            theme_this.base_size = getOption("theme_this.base_size", 12),
+            theme_this.font_family = getOption("theme_this.font_family")
+        )
     )
+    theme_cached(key, function() {
+        args1 <- list(
+            panel.border = element_rect(
+                fill = "transparent",
+                colour = "black",
+                linewidth = 1
+            ),
+            panel.grid = element_blank(),
+            axis.title = element_blank(),
+            axis.line = element_blank(),
+            axis.ticks = element_blank(),
+            axis.text = element_blank(),
+            legend.background = element_blank(),
+            legend.box.margin = margin(0, 0, 0, 0),
+            legend.margin = margin(0, 0, 0, 0),
+            legend.key.size = unit(10, "pt"),
+            plot.margin = margin(
+                lab_size + 2,
+                lab_size + 2,
+                lab_size + 2,
+                lab_size + 2,
+                unit = "points"
+            )
+        )
+        for (n in names(args2)) {
+            args1[[n]] <- args2[[n]]
+        }
+        args <- args1[names(args1) %in% formalArgs(theme)]
+        out <- do_call(
+            what = theme,
+            args = args
+        )
 
-    return(list(
-        list(theme_this() + out)
-    ))
+        return(list(
+            list(theme_this() + out)
+        ))
+    })
 }
 
 #' Color palettes collected in plotthis.
@@ -728,37 +793,69 @@ element_textbox <- function(
     if (!is.null(box.color)) {
         box.colour <- box.color
     }
-    family <- family %||% getOption("theme_this.font_family")
-    structure(
-        list(
-            family = family,
-            face = face,
-            size = size,
-            colour = colour,
-            fill = fill,
-            box.colour = box.colour,
-            linetype = linetype,
-            linewidth = linewidth,
-            hjust = hjust,
-            vjust = vjust,
-            halign = halign,
-            valign = valign,
-            lineheight = lineheight,
-            margin = margin,
-            padding = padding,
-            width = width,
-            height = height,
-            minwidth = minwidth,
-            maxwidth = maxwidth,
-            minheight = minheight,
-            maxheight = maxheight,
-            r = r,
-            orientation = orientation,
-            debug = debug,
-            inherit.blank = inherit.blank
-        ),
-        class = c("element_textbox", "element_text", "element")
+    key <- list(
+        family = family,
+        face = face,
+        size = size,
+        colour = colour,
+        fill = fill,
+        box.colour = box.colour,
+        linetype = linetype,
+        linewidth = linewidth,
+        hjust = hjust,
+        vjust = vjust,
+        halign = halign,
+        valign = valign,
+        lineheight = lineheight,
+        margin = margin,
+        padding = padding,
+        width = width,
+        height = height,
+        minwidth = minwidth,
+        maxwidth = maxwidth,
+        minheight = minheight,
+        maxheight = maxheight,
+        r = r,
+        orientation = orientation,
+        debug = debug,
+        inherit.blank = inherit.blank,
+        options = list(
+            theme_this.font_family = getOption("theme_this.font_family")
+        )
     )
+    theme_cached(key, function() {
+        family <- family %||% getOption("theme_this.font_family")
+        structure(
+            list(
+                family = family,
+                face = face,
+                size = size,
+                colour = colour,
+                fill = fill,
+                box.colour = box.colour,
+                linetype = linetype,
+                linewidth = linewidth,
+                hjust = hjust,
+                vjust = vjust,
+                halign = halign,
+                valign = valign,
+                lineheight = lineheight,
+                margin = margin,
+                padding = padding,
+                width = width,
+                height = height,
+                minwidth = minwidth,
+                maxwidth = maxwidth,
+                minheight = minheight,
+                maxheight = maxheight,
+                r = r,
+                orientation = orientation,
+                debug = debug,
+                inherit.blank = inherit.blank
+            ),
+            class = c("element_textbox", "element_text", "element")
+        )
+    })
 }
 
 #' @rdname element_textbox
@@ -767,7 +864,6 @@ element_textbox <- function(
 #' @param x,y Position of the textbox.
 #' @param ... Other arguments passed to [gridtext::textbox_grob()].
 #' @importFrom grid gpar
-#' @importFrom gridtext textbox_grob
 #' @importFrom ggplot2 zeroGrob .pt element_grob
 #' @export
 element_grob.element_textbox <- function(
@@ -813,7 +909,7 @@ element_grob.element_textbox <- function(
         lwd = (element$linewidth %||% 0.5) * .pt
     )
 
-    textbox_grob(
+    gridtext::textbox_grob(
         label,
         x = x,
         y = y,

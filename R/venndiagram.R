@@ -275,7 +275,6 @@ prepare_venn_data <- function(
 #' @keywords internal
 #' @importFrom rlang %||%
 #' @importFrom ggplot2 geom_polygon geom_path coord_equal aes scale_x_continuous labs
-#' @importFrom ggrepel geom_text_repel
 VennDiagramAtomic <- function(
     data,
     in_form = "auto",
@@ -431,7 +430,7 @@ VennDiagramAtomic <- function(
 
     if (!identical(label, "none")) {
         p <- p +
-            geom_text_repel(
+            ggrepel::geom_text_repel(
                 data = data_regionlabel,
                 aes(!!sym("X"), !!sym("Y"), label = !!sym("label")),
                 color = label_fg,
@@ -447,7 +446,7 @@ VennDiagramAtomic <- function(
     }
 
     p <- p +
-        geom_text_repel(
+        ggrepel::geom_text_repel(
             data = data_setlabel,
             aes(!!sym("X"), !!sym("Y"), label = !!sym("label")),
             color = label_fg,

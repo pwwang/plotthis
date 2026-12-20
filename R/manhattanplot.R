@@ -208,7 +208,6 @@
 #' @importFrom rlang sym %||%
 #' @importFrom ggplot2 waiver aes geom_point scale_y_continuous scale_color_manual annotate
 #' @importFrom ggplot2 scale_x_continuous geom_hline element_line coord_cartesian geom_text
-#' @importFrom ggrepel geom_label_repel
 ManhattanPlotAtomic <- function(
     data,
     chr_by,
@@ -435,7 +434,7 @@ ManhattanPlotAtomic <- function(
     if (!is.null(label_by)) {
         if (is.null(label_fg)) {
             p <- p +
-                geom_label_repel(
+                ggrepel::geom_label_repel(
                     aes(label = !!sym(label_by), color = !!sym(chr_by)),
                     size = label_size,
                     min.segment.length = 0,
@@ -443,7 +442,7 @@ ManhattanPlotAtomic <- function(
                 )
         } else {
             p <- p +
-                geom_label_repel(
+                ggrepel::geom_label_repel(
                     aes(label = !!sym(label_by)),
                     color = label_fg,
                     size = label_size,
