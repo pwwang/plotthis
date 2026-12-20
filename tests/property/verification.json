@@ -1,0 +1,151 @@
+{
+ "repo": "plotthis",
+ "suite": {
+  "rc": 0,
+  "n": 26,
+  "wall_s": 27.67,
+  "failed": 0,
+  "errored": 0,
+  "skipped": 0,
+  "passing": 26
+ },
+ "collect_missing": [],
+ "checks": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::volcano_cutoff_lines_use_linewidth_parameter",
+   "pre_fix_commit": "077d2f3a2c5d0f0839972513c4aa85a4a45f3ec4",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::gsea_running_score_is_finite_even_with_zero_ranks",
+   "pre_fix_commit": "17bb9c2bb5bdcbf1b561a050f5f8bb35d620d75d",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "pre_fix_commit": "242730566488c6e49ef2dd6b3ee9d7c72dcd18c2",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "pre_fix_commit": "25573ce062637547ea47d433c10a104f93634dff",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "pre_fix_commit": "2769ffd4d818e8d5aac81a360130a0a509cb2289",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "pre_fix_commit": "4e81f8a9cabc4bbcf9adf554b98da083afdb29a2",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::areaplot_completes_missing_x_group_combinations",
+   "pre_fix_commit": "511b4b02f9f37fbae735b74d91ff744b3e96dd73",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::velocity_stream_scales_linewidth_not_size",
+   "pre_fix_commit": "5382432451b56e9c111086b772959b257312aa77",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "pre_fix_commit": "555a5285487eab19a04ad3c8603eb60654a54c55",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::combine_plots_preserves_split_by_combined_data",
+   "pre_fix_commit": "59aea934cd09c11c4e6a509e4741907e1c027c22",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::network_handles_multiple_split_by_columns",
+   "pre_fix_commit": "72d302de22efb0e4179214a35bba2c399e31ffa0",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::roccurve_cutoffs_computed_for_non_binary_truth_labels",
+   "pre_fix_commit": "75500a65751589d6f31e6ec8c53bb99cbef6e675",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::palette_this_preserves_named_custom_colors_and_reverses_values",
+   "pre_fix_commit": "7832b87bbe4608df130b0962c1dfbd126c2bb7f4",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::jitterplot_handles_group_by_without_dodge_aesthetic_error",
+   "pre_fix_commit": "915b82fecf91036f6d97e57ec3ccb593e8f4a3a2",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::venn_diagram_formats_prepare_to_venn_plot_data",
+   "pre_fix_commit": "9d4c46b12db19545e93246463bc4169ac5712c85",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "pre_fix_commit": "b3d0b70fb9f88f82768ba8ab031502e64f70f681",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::facet_plot_supports_two_facet_variables",
+   "pre_fix_commit": "bee40cbb704f6ce8e47809921a826e4836abb8e4",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::prepare_fgsea_result_normalizes_columns_and_na_values",
+   "pre_fix_commit": "cea59dd6c2d27b1318afa5ce416aad908054690c",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "pre_fix_commit": "cf7b507d49020991c7eee9d59863496acc04c85e",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "pre_fix_commit": "cffd200e459c752dcf8bd2e295f620b13ba484d3",
+   "outcome": "passed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::gsea_summary_plot_handles_all_insignificant_terms",
+   "pre_fix_commit": "e16048bd82b92e1135f7edabfc63939d3b0c7299",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "pre_fix_commit": "e168fb75370f930db44c9ed28d48a10fa6ab53d4",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::corplot_handles_zero_variance_columns",
+   "pre_fix_commit": "e2b79fe3790df80a2c56c730a67d180294cfd725",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::volcano_highlight_rows_follow_highlight_selection",
+   "pre_fix_commit": "eb980872336fe6a7a31af856dda671a81b6a179f",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::combine_plots_dimensions_scale_by_grid_layout",
+   "pre_fix_commit": "ec071738d54acc3b7bdd020acfefc200edaa9231",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "pre_fix_commit": "eeef37fe2cd1a446dee42fac83800d6fd4d44629",
+   "outcome": "errored_pre_fix"
+  }
+ ],
+ "demonstrated": {
+  "failed_pre_fix": 12,
+  "passed_pre_fix": 8,
+  "errored_pre_fix": 6
+ }
+}

@@ -1,0 +1,2105 @@
+{
+ "repo": "plotthis",
+ "tests": [
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "invariant": "keep_na and keep_empty normalize scalar values to named lists over the requested unique columns and apply NA/level processing consistently.",
+   "primary_fix": "329981bab8451e3e268143da18aad8ad58214b7b",
+   "fix_commits": [
+    "9eae81625dceaa6b8741bbe219f9aa3529251c73",
+    "1b8599d1cde8730e18b729bc55511d2c51ec47c7",
+    "329981bab8451e3e268143da18aad8ad58214b7b",
+    "2436e0313141672bf17b24d8212a5399312b2091"
+   ],
+   "pre_fix_commit": "b3d0b70fb9f88f82768ba8ab031502e64f70f681",
+   "demonstrated": "confirmed: FAILED at pre-fix b3d0b70fb9"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "invariant": "continuous color-scale preparation yields finite monotone 100-point limits and winsorizes data within them for degenerate and outlier inputs.",
+   "primary_fix": "5446e1b055da49933bb048401c04a1b7ce44b95d",
+   "fix_commits": [
+    "5446e1b055da49933bb048401c04a1b7ce44b95d",
+    "602dc70c58972073fa18cbe78909336b4a5478d0",
+    "7b90f1d577fd12b158910d70abb59b38b2f6c660",
+    "f0fcc25e233e42a238803618d16d45498d0ff5f1",
+    "dec10724c9f29952f96b8b99f6befa340e24bf15",
+    "cded6b751e5f7adc0766af038a39b3cff7fd022d",
+    "8e04705ec52fcba916c7cb70e0bd2404cb5d4b33"
+   ],
+   "pre_fix_commit": "25573ce062637547ea47d433c10a104f93634dff",
+   "demonstrated": "not demonstrated: PASSED at pre-fix 25573ce062"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::prepare_fgsea_result_normalizes_columns_and_na_values",
+   "invariant": "prepare_fgsea_result renames fgsea columns, fills missing p.adjust with 1 and NES with 0, and joins leading-edge genes with \"/\".",
+   "primary_fix": "64ec337f8557be442b7e37fbabbe393ec77edd34",
+   "fix_commits": [
+    "0a5c65d33421a73c76d2a5e205c37d328e812d40",
+    "64ec337f8557be442b7e37fbabbe393ec77edd34",
+    "133a9965bc725875e326712d9078950946d21610"
+   ],
+   "pre_fix_commit": "cea59dd6c2d27b1318afa5ce416aad908054690c",
+   "demonstrated": "confirmed: FAILED at pre-fix cea59dd6c2"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "invariant": "prepare_enrichr_result preserves input counts/ratios, derives consistent GeneRatio/BgRatio, and renames enrichment columns.",
+   "primary_fix": "fce840669249156fc454a6c73067e46ce659bfa8",
+   "fix_commits": [
+    "caefc103a180aa9fdef585d9bbd288865086b11b",
+    "2cb5862e29251c9168d7dec41fb1c6d3846fac04",
+    "fce840669249156fc454a6c73067e46ce659bfa8",
+    "242730566488c6e49ef2dd6b3ee9d7c72dcd18c2"
+   ],
+   "pre_fix_commit": "242730566488c6e49ef2dd6b3ee9d7c72dcd18c2",
+   "demonstrated": "confirmed: ERRORED at pre-fix 2427305664"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::gsea_running_score_is_finite_even_with_zero_ranks",
+   "invariant": "gsea_running_score returns finite named running enrichment scores even when total hit weights are zero.",
+   "primary_fix": "3a5f485009d5e4c35f7969012fce04f690d7d139",
+   "fix_commits": [
+    "3a5f485009d5e4c35f7969012fce04f690d7d139"
+   ],
+   "pre_fix_commit": "17bb9c2bb5bdcbf1b561a050f5f8bb35d620d75d",
+   "demonstrated": "confirmed: FAILED at pre-fix 17bb9c2bb5"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::facet_plot_supports_two_facet_variables",
+   "invariant": "facet_plot supports one facet variable as FacetWrap and two facet variables as FacetGrid.",
+   "primary_fix": "1c5aa2114d1c8bfb1af487665bb66f98994f405e",
+   "fix_commits": [
+    "1c5aa2114d1c8bfb1af487665bb66f98994f405e",
+    "91ccf2bebc023c7bc08a097d3c10cb0595bd3e63"
+   ],
+   "pre_fix_commit": "bee40cbb704f6ce8e47809921a826e4836abb8e4",
+   "demonstrated": "not demonstrated: PASSED at pre-fix bee40cbb70"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::combine_plots_preserves_split_by_combined_data",
+   "invariant": "combine_plots with split_by exposes row-bound sub-plot data tagged by split level with layer-specific data intact.",
+   "primary_fix": "9cc949a7d7ec90699ea2e46e25ccb5d5397c0f49",
+   "fix_commits": [
+    "9cc949a7d7ec90699ea2e46e25ccb5d5397c0f49"
+   ],
+   "pre_fix_commit": "59aea934cd09c11c4e6a509e4741907e1c027c22",
+   "demonstrated": "not demonstrated: PASSED at pre-fix 59aea934cd"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::combine_plots_dimensions_scale_by_grid_layout",
+   "invariant": "combine_plots computes combined dimensions as grid rows times max sub-plot height and grid columns times max sub-plot width.",
+   "primary_fix": "a84951a7ccaa63a0d40d191b309b73c8e960316a",
+   "fix_commits": [
+    "67893e984bb4867d0f17acf4e1f35522498ffa06",
+    "a84951a7ccaa63a0d40d191b309b73c8e960316a"
+   ],
+   "pre_fix_commit": "ec071738d54acc3b7bdd020acfefc200edaa9231",
+   "demonstrated": "confirmed: ERRORED at pre-fix ec071738d5"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "invariant": "heatmap data processing rejects empty data and identical rows_by/columns_by while preserving processed table structure.",
+   "primary_fix": "e0a2864e21e1b7ab9cdfb41012fb909bc6c545f2",
+   "fix_commits": [
+    "2f81cabf5db9b71f86cbd8e99bc6ee8918599470",
+    "bdeffe50f1c92e66e1528b75547b63e56e29719f",
+    "e0a2864e21e1b7ab9cdfb41012fb909bc6c545f2",
+    "6a0f4311fd19bc490f89e87e27a7a784e513e482",
+    "071a3ecacd4a8ae087191f5a46facc9101c76b98",
+    "740086355e786200a9c267171eb1e5e670baef66",
+    "73ca1f0d39732c46530660185e99be7a49b47537",
+    "1fed7e40e90e694abb79796738f14c542476330a",
+    "bdeb52e3b46892b9643de5b615048aae06090935",
+    "ea43f74b35c8c32700eab737bb7e2474ff326ca2",
+    "db993b1df10a5ba9200fdca840c5f1d6357b214b",
+    "f085681b6293945abbe5f94fec9f7aa23860fa73",
+    "bf7a804f6f16c5c35430988e6a5d7168d71d4ab5",
+    "fccb574c408f5f93f3ed7115202be0786a27750f",
+    "296728615fe86ac5a327d7336ac0929b9bcd28a8",
+    "15ce4954730857e7aeb49c2d12adc22d97d9009f",
+    "71f30f4c7ad6f26d25c471f94273e7f3a32086fd",
+    "3c13c6dce74f265a714aa5b533c7b577cfcc15c4",
+    "2046aee3ee214836dc587957c42d7e860731a25c",
+    "1885016ea43b1f5470b5a844121ec0e84a62fc24",
+    "92e7962d880218f291a306829aad201b61e4cccf",
+    "51ad090531804ca1cdbfc676569f0abfdca6c1d8",
+    "8116b8c222b19dc3bc9c93783c7977591da2ff82",
+    "3c315c4d1e52eb542488f351a784c75a58b748d5"
+   ],
+   "pre_fix_commit": "2769ffd4d818e8d5aac81a360130a0a509cb2289",
+   "demonstrated": "confirmed: FAILED at pre-fix 2769ffd4d8"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::palette_this_preserves_named_custom_colors_and_reverses_values",
+   "invariant": "palette_this preserves custom color-to-label associations and reverses values without changing names or losing custom colors.",
+   "primary_fix": "553e5c3bc006ec4fb14f946d166dbbd8bef735cd",
+   "fix_commits": [
+    "553e5c3bc006ec4fb14f946d166dbbd8bef735cd",
+    "9b4c9c37e850341740478be70785da322ebbf205"
+   ],
+   "pre_fix_commit": "7832b87bbe4608df130b0962c1dfbd126c2bb7f4",
+   "demonstrated": "confirmed: FAILED at pre-fix 7832b87bbe"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "invariant": "palette_this assigns the configured custom or default NA color and accepts all-NA continuous input.",
+   "primary_fix": "fdf44ff91593b29b90586cb8ea3e08ac9b8a6cde",
+   "fix_commits": [
+    "72b588b7da12e3d697ebdda4f997dd4eaeca0a63",
+    "fdf44ff91593b29b90586cb8ea3e08ac9b8a6cde",
+    "e168fb75370f930db44c9ed28d48a10fa6ab53d4",
+    "aadd4fceae6c9a1dd5b78bfdcf648533cc61c9f4",
+    "e57366eda064b72a3e5145a89f56b6d07693f783"
+   ],
+   "pre_fix_commit": "e168fb75370f930db44c9ed28d48a10fa6ab53d4",
+   "demonstrated": "confirmed: FAILED at pre-fix e168fb7537"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "invariant": "BoxPlot returns a valid plot when comparisons are requested on groups with constant values.",
+   "primary_fix": "eb454e68eb7545fa6486406c0f52fa6bb382a0a1",
+   "fix_commits": [
+    "9a4f1fe181863a6ebe5ad44487b154833fb26cf3",
+    "5b49596df90e46deac7005da81d55c01e7597d0f",
+    "dd77835c89fbbc5d1b29c54e1c248af19b7578c5",
+    "915b82fecf91036f6d97e57ec3ccb593e8f4a3a2",
+    "3abae4762a41216af8804019d6826b5803219f36",
+    "f1a062761b1e3f4270e38854a34e5c11ac205493",
+    "a0ad354e3a0d2d274b65f64ffaba805fa9c9e2b9",
+    "9673e9f9d3a81bfaf18a7bdcd8d2962be0e28147",
+    "0f7a464d6ae0c73be2a806d50c4820c8f13eab44",
+    "eb454e68eb7545fa6486406c0f52fa6bb382a0a1",
+    "99cbfcc2753b6bfc581fbd0c29748fa689e8e3cb",
+    "5a36ec9fa9021e40faaa1247f520f6a35bbbcd79",
+    "dfba58c8c2926d4bb3e5f5a3d35fdaf05739a9e3",
+    "d8ac316ed5a4997bbb58e262020a9b28f5f4d9b8",
+    "bee40cbb704f6ce8e47809921a826e4836abb8e4",
+    "811a04674d060783cfeeee37bdeb88113151a9bb",
+    "357c7a7d4199f7fbe6677ff52311e607049cda22"
+   ],
+   "pre_fix_commit": "cffd200e459c752dcf8bd2e295f620b13ba484d3",
+   "demonstrated": "not demonstrated: PASSED at pre-fix cffd200e45"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::gsea_summary_plot_handles_all_insignificant_terms",
+   "invariant": "GSEASummaryPlot builds a valid plot when all terms are below significance cutoff and must render grey/insignificant.",
+   "primary_fix": "3e12833f68d4b42cbe203e370389fbc365d4218e",
+   "fix_commits": [
+    "2e9c607168b5f2ac192cab0046747dff1c3bd2cd",
+    "3e12833f68d4b42cbe203e370389fbc365d4218e",
+    "e8e2070af256d313d556ef9555c099a0dc266e56"
+   ],
+   "pre_fix_commit": "e16048bd82b92e1135f7edabfc63939d3b0c7299",
+   "demonstrated": "confirmed: ERRORED at pre-fix e16048bd82"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::roccurve_cutoffs_computed_for_non_binary_truth_labels",
+   "invariant": "ROCCurve computes finite cutoff ROC coordinates for non-binary truth labels and stores multiple cutoffs in the cutoffs attribute.",
+   "primary_fix": "5e5a095b923b17acc4ae4626353e3b124e95f828",
+   "fix_commits": [
+    "e9148cd0b3598b63333b8593095935b218cd33e8",
+    "9d4c46b12db19545e93246463bc4169ac5712c85",
+    "5e5a095b923b17acc4ae4626353e3b124e95f828"
+   ],
+   "pre_fix_commit": "75500a65751589d6f31e6ec8c53bb99cbef6e675",
+   "demonstrated": "confirmed: FAILED at pre-fix 75500a6575"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_theming.R::venn_diagram_formats_prepare_to_venn_plot_data",
+   "invariant": "Venn input preparation accepts list and long formats and returns equivalent VennPlotData structures.",
+   "primary_fix": "ef4cb61a35d987d718c0bc6269353ac0c6f1521b",
+   "fix_commits": [
+    "ef4cb61a35d987d718c0bc6269353ac0c6f1521b"
+   ],
+   "pre_fix_commit": "9d4c46b12db19545e93246463bc4169ac5712c85",
+   "demonstrated": "not demonstrated: PASSED at pre-fix 9d4c46b12d"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "invariant": "split_by plotting drops unused factor levels so the number of sub-plots equals the number of present split levels.",
+   "primary_fix": "cb2c22600db0a5e29f7b86756c9dcd1755dbedb6",
+   "fix_commits": [
+    "23a43832451f67f321ff1ae443bb7327926c4628",
+    "a51d0e7dc596326c7d7494c4ea8bfb3c9a26dfef",
+    "d59a7a95008f75b4e78dca23b5de44243e456d52",
+    "9d7f1f77cb25fa08303e37e8754501e577f52616",
+    "cb2c22600db0a5e29f7b86756c9dcd1755dbedb6",
+    "3a34132be859754da3f4282bfa1ce5ffe914efd6"
+   ],
+   "pre_fix_commit": "555a5285487eab19a04ad3c8603eb60654a54c55",
+   "demonstrated": "confirmed: FAILED at pre-fix 555a528548"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::areaplot_completes_missing_x_group_combinations",
+   "invariant": "AreaPlot completes missing x-by-group combinations with zero values so stacked areas do not interpolate across gaps.",
+   "primary_fix": "9adfaa91a988bb88425de1620048e6dcc01eb9c9",
+   "fix_commits": [
+    "9adfaa91a988bb88425de1620048e6dcc01eb9c9",
+    "511b4b02f9f37fbae735b74d91ff744b3e96dd73",
+    "31763c7362c3ae813ba788528c3cce9e278d8816"
+   ],
+   "pre_fix_commit": "511b4b02f9f37fbae735b74d91ff744b3e96dd73",
+   "demonstrated": "confirmed: FAILED at pre-fix 511b4b02f9"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "invariant": "DimPlot ordering high-top/low-top places NA group values last and sorts non-NA values in the requested direction.",
+   "primary_fix": "ec976d30181dfc05c5e7878b9a80ea4deb867883",
+   "fix_commits": [
+    "5437599e787e2c5e58946bba1564d1e025515510",
+    "ec976d30181dfc05c5e7878b9a80ea4deb867883",
+    "1a78fc8556d3f3cd93912e5544d47f67e13462d4",
+    "6d02bcecd3f6f5f5ca451b5225f93d9af5610377"
+   ],
+   "pre_fix_commit": "cf7b507d49020991c7eee9d59863496acc04c85e",
+   "demonstrated": "not demonstrated: PASSED at pre-fix cf7b507d49"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "invariant": "DimPlot numeric highlight indices select the corresponding rows even when the data carry custom rownames.",
+   "primary_fix": "3f14ca9d34d039a55f99516d30d1ef40941fabf0",
+   "fix_commits": [
+    "9359d3f1d3de28a460d6289cd11ef3df00dc87fc",
+    "bba9f6c34d8facef2a16023e2cc98bd9d4f82db9",
+    "3f14ca9d34d039a55f99516d30d1ef40941fabf0",
+    "5becd2abc42945ffb6ea18913201e6fe3d75b8b2"
+   ],
+   "pre_fix_commit": "eeef37fe2cd1a446dee42fac83800d6fd4d44629",
+   "demonstrated": "confirmed: ERRORED at pre-fix eeef37fe2c"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "invariant": "BarPlot supports multi-column x concatenation and label=TRUE without an explicit y column.",
+   "primary_fix": "fd825e0602277642ce9e34b8b19ea64f287e98e3",
+   "fix_commits": [
+    "fd825e0602277642ce9e34b8b19ea64f287e98e3",
+    "d823aea869284065e940dd1d9dce9d5ab22d3618",
+    "38f23a5634e2bbd72babda02ac4068629922a347",
+    "b3d0b70fb9f88f82768ba8ab031502e64f70f681",
+    "c997d28a15347de87ac023574dcd38661c48eee8",
+    "420d11dbac84a1564d338aed7b7898b2b6381369",
+    "8121781dd5b5f125565a53f374f51b00a837705b",
+    "f0eb725e44737fae08bbc14674ce34a9a909c7cf",
+    "a3bbd364912bc5a696c70f6f153a6d496e745ba3",
+    "5af82da8e0b8e4956aeb4f93355ccdcfa55e6f50",
+    "fa521d18a003826bd7b8939b885bbe474fbea438",
+    "6d9de235c514556e66fc03f8304de1b853b5675e"
+   ],
+   "pre_fix_commit": "4e81f8a9cabc4bbcf9adf554b98da083afdb29a2",
+   "demonstrated": "confirmed: ERRORED at pre-fix 4e81f8a9ca"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::volcano_highlight_rows_follow_highlight_selection",
+   "invariant": "VolcanoPlot highlight layer selects exactly the highlighted labels in the supplied highlight order.",
+   "primary_fix": "3b6f95e1e297fcf36187d3b28a701d155a93cecc",
+   "fix_commits": [
+    "3b6f95e1e297fcf36187d3b28a701d155a93cecc",
+    "6efc1d290b8efb314a2e5cded987a9c30efd8e8b",
+    "0026138fd24cb274d53f66063bb7b2cdcbf4ea25"
+   ],
+   "pre_fix_commit": "eb980872336fe6a7a31af856dda671a81b6a179f",
+   "demonstrated": "confirmed: FAILED at pre-fix eb98087233"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::volcano_cutoff_lines_use_linewidth_parameter",
+   "invariant": "VolcanoPlot cutoff guide lines use the linewidth parameters rather than deprecated size.",
+   "primary_fix": "0f42dafc5aba3e209ab7fdf1c7e8b31939192c6f",
+   "fix_commits": [
+    "0f42dafc5aba3e209ab7fdf1c7e8b31939192c6f"
+   ],
+   "pre_fix_commit": "077d2f3a2c5d0f0839972513c4aa85a4a45f3ec4",
+   "demonstrated": "confirmed: FAILED at pre-fix 077d2f3a2c"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::jitterplot_handles_group_by_without_dodge_aesthetic_error",
+   "invariant": "JitterPlot with group_by builds without the position_jitterdodge aesthetic error.",
+   "primary_fix": "e29d1e77b23e74baf6fa880dcbd97ba841c3b730",
+   "fix_commits": [
+    "e29d1e77b23e74baf6fa880dcbd97ba841c3b730"
+   ],
+   "pre_fix_commit": "915b82fecf91036f6d97e57ec3ccb593e8f4a3a2",
+   "demonstrated": "not demonstrated: PASSED at pre-fix 915b82fecf"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::corplot_handles_zero_variance_columns",
+   "invariant": "CorPlot builds a valid ggplot when x or y has zero variance.",
+   "primary_fix": "1f27937b87124d8ece347596fc1ffc1507de836f",
+   "fix_commits": [
+    "1f27937b87124d8ece347596fc1ffc1507de836f"
+   ],
+   "pre_fix_commit": "e2b79fe3790df80a2c56c730a67d180294cfd725",
+   "demonstrated": "confirmed: ERRORED at pre-fix e2b79fe379"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::velocity_stream_scales_linewidth_not_size",
+   "invariant": "VelocityPlot stream plots scale linewidth (not size) using the streamline_width range.",
+   "primary_fix": "786bc8401a188a0803575abb1796b25aaff9c703",
+   "fix_commits": [
+    "786bc8401a188a0803575abb1796b25aaff9c703",
+    "8ff2b7d85c98852c07c6cd76f5d09401fee309df"
+   ],
+   "pre_fix_commit": "5382432451b56e9c111086b772959b257312aa77",
+   "demonstrated": "confirmed: FAILED at pre-fix 5382432451"
+  },
+  {
+   "nodeid": "tests/testthat/test-property_plots.R::network_handles_multiple_split_by_columns",
+   "invariant": "Network supports multiple split_by columns, returning one networked sub-plot per present combination and combinable output.",
+   "primary_fix": "e9c503aa303676663cd076da89957663bb4b335e",
+   "fix_commits": [
+    "7613e9b05eeb7d445ad1e70ad80d58e4a6fc06cc",
+    "e9c503aa303676663cd076da89957663bb4b335e"
+   ],
+   "pre_fix_commit": "72d302de22efb0e4179214a35bba2c399e31ffa0",
+   "demonstrated": "not demonstrated: PASSED at pre-fix 72d302de22"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "786bc8401a188a0803575abb1796b25aaff9c703",
+   "date": "2026-11-08",
+   "subject": "0.14.2-1 (#33)",
+   "module": "R/velocityplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::velocity_stream_scales_linewidth_not_size",
+   "reason": null
+  },
+  {
+   "sha": "a472e86ee6da4c95d7902e017e660701e3c49a1b",
+   "date": "2026-09-05",
+   "subject": "fix: update r-ggpubr dependency to require version >1.0.0 (https://github.com/kassambara/ggpubr/pull/752)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: conda recipe dependency metadata only"
+  },
+  {
+   "sha": "3b6f95e1e297fcf36187d3b28a701d155a93cecc",
+   "date": "2026-08-23",
+   "subject": "fix(VolcanoPlot): update highlight data selection to use match function for improved accuracy",
+   "module": "R/volcanoplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::volcano_highlight_rows_follow_highlight_selection",
+   "reason": null
+  },
+  {
+   "sha": "14cc25ec5da5d02200f34a77cfc16cf9c243f483",
+   "date": "2026-08-17",
+   "subject": "fix(Heatmap): `show_row_names`/`show_column_names` \"none\" mode now hides the name display and legend when the annotation is user-configured",
+   "module": "R/heatmap-utils.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual annotation name/legend visibility option only"
+  },
+  {
+   "sha": "6f1d23b2b85f2befd5611be9b9c37c8ed8d7aac8",
+   "date": "2026-08-15",
+   "subject": "fix(Heatmap): center slice titles on their respective slices for improved readability for cell_type = \"bars\"",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual slice-title centering layout only"
+  },
+  {
+   "sha": "23a43832451f67f321ff1ae443bb7327926c4628",
+   "date": "2026-08-13",
+   "subject": "fix(LinkedHeatmap): handle multiple split_by values and set default for NULL",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "9eae81625dceaa6b8741bbe219f9aa3529251c73",
+   "date": "2026-08-12",
+   "subject": "fix: correctly clear keep_na and keep_empty for multiple split_by",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "reason": null
+  },
+  {
+   "sha": "7613e9b05eeb7d445ad1e70ad80d58e4a6fc06cc",
+   "date": "2026-08-12",
+   "subject": "fix: fix links placement for graph-based plots after combining with split_by",
+   "module": "R/clustreeplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::network_handles_multiple_split_by_columns",
+   "reason": null
+  },
+  {
+   "sha": "e9c503aa303676663cd076da89957663bb4b335e",
+   "date": "2026-08-12",
+   "subject": "fix(Network): fix multiple split_by columns not working",
+   "module": "R/network.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::network_handles_multiple_split_by_columns",
+   "reason": null
+  },
+  {
+   "sha": "9359d3f1d3de28a460d6289cd11ef3df00dc87fc",
+   "date": "2026-07-30",
+   "subject": "fix(DimPlot): fix gtable conversion destroys ggplot structure",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "reason": null
+  },
+  {
+   "sha": "eefee3e576cc602789105abe087290cd56d929b8",
+   "date": "2026-07-27",
+   "subject": "fix(RidgePlot): update x-axis limit to reflect usage of scale_x_continuous",
+   "module": "R/densityplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RidgePlot axis scale limit adjustment only"
+  },
+  {
+   "sha": "9a4f1fe181863a6ebe5ad44487b154833fb26cf3",
+   "date": "2026-07-27",
+   "subject": "fix(BoxViolinPlotAtomic): handle cases with fewer than 2 levels for comparisons",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "8491e0a9c6b575efdb084e638d1eacf1edefa529",
+   "date": "2026-07-08",
+   "subject": "fix: update documentation for bar and dot plots to use LaTeX syntax for comparisons",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (roxygen LaTeX comparisons)"
+  },
+  {
+   "sha": "5b49596df90e46deac7005da81d55c01e7597d0f",
+   "date": "2026-07-08",
+   "subject": "fix(ViolinPlot): conditionally load ggpubr for pairwise comparisons (kassambara/ggpubr#751)",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "cf9c66c563b14ef29e9b7432c667bfa7f1f5d438",
+   "date": "2026-07-07",
+   "subject": "fix(LinkedHeatmap): fix alignment when columnt_title provided for either heatmap",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual alignment layout for LinkedHeatmap column titles"
+  },
+  {
+   "sha": "48c4e100b8a7530ac7a6e82882f31f1b601c30b4",
+   "date": "2026-07-02",
+   "subject": "fix(heatmap): update row and column title checks to use annotation parameters",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap title/annotation metadata check only (layout)"
+  },
+  {
+   "sha": "2f81cabf5db9b71f86cbd8e99bc6ee8918599470",
+   "date": "2026-07-02",
+   "subject": "fix(heatmap): fix name annotation error when it has empty levels",
+   "module": "R/heatmap-utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "5446e1b055da49933bb048401c04a1b7ce44b95d",
+   "date": "2026-07-01",
+   "subject": "fix(utils): adjust color scale handling for edge cases in prepare_continuous_color_scale",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "602dc70c58972073fa18cbe78909336b4a5478d0",
+   "date": "2026-06-30",
+   "subject": "fix(DotPlot): add warning for single unique value in 'fill_by' after processing",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "c3b2e7e3503f18001903978d443ee455057d0fe9",
+   "date": "2026-06-30",
+   "subject": "fix(LinkedHeatmap): fix left_title and right_title for left and right heatmaps",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual left/right title layout only"
+  },
+  {
+   "sha": "1b8599d1cde8730e18b729bc55511d2c51ec47c7",
+   "date": "2026-06-30",
+   "subject": "fix: include split_by in keep_na and keep_empty checks for FeatureDimPlot function",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "reason": null
+  },
+  {
+   "sha": "14973a91756569ba60eaae5ca55bb520965e177a",
+   "date": "2026-06-29",
+   "subject": "fix(linkedheatmap): add values_fill parameter to LinkedHeatmap function",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "LinkedHeatmap values_fill parameter styling only"
+  },
+  {
+   "sha": "bb66dc2d969461ceb6c85bcb51ade520b0a13de1",
+   "date": "2026-06-29",
+   "subject": "fix(heatmap): streamline grid function calls by removing redundant namespace prefixes",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "refactor/namespace prefix cleanup only"
+  },
+  {
+   "sha": "0fd4ea921cee37b334e4d08920ebedee83e9b214",
+   "date": "2026-06-28",
+   "subject": "fix(linkedheatmap): simplify legend dimension calculations and remove debug output",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual legend dimension layout only"
+  },
+  {
+   "sha": "fb6dcea736466bf5dc39ecb78f62a1dfacd42bb5",
+   "date": "2026-06-28",
+   "subject": "fix(linkedheatmap): adjust x-coordinates for link spline to improve visual alignment",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual link spline x-coordinate alignment only"
+  },
+  {
+   "sha": "ec7e1a5253179ce861d8b949224886ecac74df16",
+   "date": "2026-06-26",
+   "subject": "fix(linkedheatmap): adjust total width calculation to improve layout accuracy",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual total width layout calculation only"
+  },
+  {
+   "sha": "30f13f406bf5bef608a4ab7b623ccb9363297cb2",
+   "date": "2026-06-26",
+   "subject": "fix(linkedheatmap): adjust default dimensions for better scaling of heatmaps",
+   "module": "R/linkedheatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual default dimension scaling only"
+  },
+  {
+   "sha": "7b90f1d577fd12b158910d70abb59b38b2f6c660",
+   "date": "2026-06-22",
+   "subject": "feat: add color scale quantile/cutoff params to DotPlot, ScatterPlot, BarPlot, SplitBarPlot (#30)",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "9cc949a7d7ec90699ea2e46e25ccb5d5397c0f49",
+   "date": "2026-06-21",
+   "subject": "fix(combine_plots): refine data handling in combine_plots function for layer-specific data integrity",
+   "module": "R/utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::combine_plots_preserves_split_by_combined_data",
+   "reason": null
+  },
+  {
+   "sha": "f0fcc25e233e42a238803618d16d45498d0ff5f1",
+   "date": "2026-06-21",
+   "subject": "feat(dotplot): update fill_cutoff parameter to accept string operators and improve documentation (#31)",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "de8e8f76e18fdfb69a43125e9a2f6d1d610625f1",
+   "date": "2026-06-21",
+   "subject": "feat(dotplot): add border customization options for dots and lollipop bars (#32)",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "DotPlot border styling option only"
+  },
+  {
+   "sha": "a51d0e7dc596326c7d7494c4ea8bfb3c9a26dfef",
+   "date": "2026-06-20",
+   "subject": "fix(radarplot): correct assignment of split_by variable and update combine_plots call",
+   "module": "R/radarplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "fcebfadd82eda1e79dc4b3d15d6a0d2708096694",
+   "date": "2026-06-20",
+   "subject": "fix(heatmap): remove return_grob parameter and wrap heatmap with patchwork",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap return_grob API removal and patchwork wrapping only"
+  },
+  {
+   "sha": "d59a7a95008f75b4e78dca23b5de44243e456d52",
+   "date": "2026-06-20",
+   "subject": "fix(chordplot): correct handling of split_by parameter when combining plots",
+   "module": "R/chordplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "30cfaf76685f57d6188393a854e7fa76d8469c6c",
+   "date": "2026-06-08",
+   "subject": "fix(heatmap): update annotation handling for block type and improve error messaging",
+   "module": "R/heatmap-utils.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap annotation type validation and error message only"
+  },
+  {
+   "sha": "17fc0e42b4b4661af220411a8dfce451ee2f0021",
+   "date": "2026-06-05",
+   "subject": "feat(dotplot): add size_min and size_max parameters for dot size control (#29)",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "DotPlot point size range feature only"
+  },
+  {
+   "sha": "dc8bd861ba53499786cf37db0407a00bf10a418b",
+   "date": "2026-06-05",
+   "subject": "fix(.Rbuildignore): add CLAUDE.md and PDF files to ignore list",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: .Rbuildignore metadata only"
+  },
+  {
+   "sha": "bdeffe50f1c92e66e1528b75547b63e56e29719f",
+   "date": "2026-06-04",
+   "subject": "fix(Heatmap): fix continuous annotation order with split_by given",
+   "module": "R/heatmap-utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "722095b74f6d309cae2345ba1008ef5b4186eac7",
+   "date": "2026-06-04",
+   "subject": "fix(Heatmap): correct annotation type checks from \"block\" to \"label\" for consistency",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap annotation type check consistency only"
+  },
+  {
+   "sha": "59618dfcdaa40f446d3f9de4df77aa13cade5fbe",
+   "date": "2026-04-10",
+   "subject": "fix(Heatmap): improve handling of annotation names to prevent overlap with legends",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual annotation-name/legend overlap layout only"
+  },
+  {
+   "sha": "fb3a5766832246b3fb0c39c09f5e449cb2263c2a",
+   "date": "2026-04-10",
+   "subject": "fix(Heatmap): update cell dimension calculations to use actual matrix dimensions",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual cell dimension calculation only"
+  },
+  {
+   "sha": "e0a2864e21e1b7ab9cdfb41012fb909bc6c545f2",
+   "date": "2026-04-09",
+   "subject": "fix(Heatmap): add validation to ensure data is not empty in process_heatmap_data function",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "ae8abc9ca2e8b20dc03742850f6440fcea59cb68",
+   "date": "2026-04-04",
+   "subject": "fix(Heatmap): resolve annotation name and legend overlap issue in ComplexHeatmap",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual annotation-name/legend overlap layout only"
+  },
+  {
+   "sha": "3f93b068cb789a6ef3734a495807af39aae455a6",
+   "date": "2026-03-10",
+   "subject": "fix(DotPlot): improve plot dimension calculations and aspect ratio handling",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "DotPlot dimension/aspect-ratio calculation only"
+  },
+  {
+   "sha": "dd77835c89fbbc5d1b29c54e1c248af19b7578c5",
+   "date": "2026-03-09",
+   "subject": "fix(Box/Violin/BeeswarmPlot): update variance check to allow more unique values for comparison",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "bba9f6c34d8facef2a16023e2cc98bd9d4f82db9",
+   "date": "2026-03-09",
+   "subject": "fix(DimPlot): disable legend for line width scale in dimension plot when graph is given",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "reason": null
+  },
+  {
+   "sha": "5437599e787e2c5e58946bba1564d1e025515510",
+   "date": "2026-03-09",
+   "subject": "fix(DimPlot): ensure all levels are included in the legend by keeping empty levels for stat plots",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "reason": null
+  },
+  {
+   "sha": "26625dbe0f1d4f6eee92532f9efd464c22e60d4c",
+   "date": "2026-03-09",
+   "subject": "fix(DimPlot): hide legend for fill and color scales for marks in dimension plot",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "DimPlot legend suppression styling only"
+  },
+  {
+   "sha": "6a0f4311fd19bc490f89e87e27a7a784e513e482",
+   "date": "2026-03-02",
+   "subject": "fix(Heatmap): handle empty string cases for row and column name parameters in process_heatmap_data",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "ba91492428704d35c07f8814cf69d3a20206e893",
+   "date": "2026-02-25",
+   "subject": "fix(UpsetPlot): fix ytrans not working",
+   "module": "R/upsetplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "UpsetPlot y-axis transformation plumbing only"
+  },
+  {
+   "sha": "f8f3403d2742bd4c944a73de1e7dad77aed219ab",
+   "date": "2026-02-25",
+   "subject": "fix(UpsetPlot): nudge label position in geom_text_repel for better visibility",
+   "module": "R/upsetplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual label nudge in UpsetPlot only"
+  },
+  {
+   "sha": "d7e6a02695e14c2a85bdd8ea2a4b10309120711d",
+   "date": "2026-02-17",
+   "subject": "fix(meta): update package version to 0.10.2 and reset build number to 1",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: package version metadata only"
+  },
+  {
+   "sha": "46be61512e135100f6f4d3a05a8275594a4caadd",
+   "date": "2026-02-14",
+   "subject": "fix(meta): increment build number to 11",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: package build number metadata only"
+  },
+  {
+   "sha": "071a3ecacd4a8ae087191f5a46facc9101c76b98",
+   "date": "2026-02-14",
+   "subject": "fix(heatmap): ensure unique values in processed data for heatmap",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "9d7f1f77cb25fa08303e37e8754501e577f52616",
+   "date": "2026-02-12",
+   "subject": "fix: ensure unique values in for loops for grouping in bar, pie, ring, and trend plots",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "e63b452381c961eee3b50d19c5ba1fc96c29d557",
+   "date": "2026-02-11",
+   "subject": "fix(RadarPlot): clarify groups parameter documentation and its implications on keep_empty",
+   "module": "R/radarplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (RadarPlot groups parameter documentation)"
+  },
+  {
+   "sha": "9adfaa91a988bb88425de1620048e6dcc01eb9c9",
+   "date": "2026-02-11",
+   "subject": "fix(AreaPlot): complete missing combinations for x, group_by, and facet_by to prevent interpolation issues",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::areaplot_completes_missing_x_group_combinations",
+   "reason": null
+  },
+  {
+   "sha": "511b4b02f9f37fbae735b74d91ff744b3e96dd73",
+   "date": "2026-02-11",
+   "subject": "fix(TrendPlot): complete missing combinations for area layer to prevent interpolation issues",
+   "module": "R/trendplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::areaplot_completes_missing_x_group_combinations",
+   "reason": null
+  },
+  {
+   "sha": "740086355e786200a9c267171eb1e5e670baef66",
+   "date": "2026-02-11",
+   "subject": "fix(Heatmap): ensure ordered factors are converted to character for proper processing",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "fd825e0602277642ce9e34b8b19ea64f287e98e3",
+   "date": "2026-02-10",
+   "subject": "fix(BarPlot): fix when x has multiple columns",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "d823aea869284065e940dd1d9dce9d5ab22d3618",
+   "date": "2026-02-10",
+   "subject": "fix(BarPlot): correct conditional assignment for `fill_by` parameter",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "e29d1e77b23e74baf6fa880dcbd97ba841c3b730",
+   "date": "2026-02-09",
+   "subject": "fix(JitterPlot): fix `position_jitterdodge()` requires at least one aesthetic to dodge by for ggplot2 v3",
+   "module": "R/jitterplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::jitterplot_handles_group_by_without_dodge_aesthetic_error",
+   "reason": null
+  },
+  {
+   "sha": "915b82fecf91036f6d97e57ec3ccb593e8f4a3a2",
+   "date": "2026-02-09",
+   "subject": "fix(BeeswarmPlot):fix highlight not working",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "3abae4762a41216af8804019d6826b5803219f36",
+   "date": "2026-02-09",
+   "subject": "fix(Box/ViolinPlo): hide legends for color, size, and alpha scales for highlighted points",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "38f23a5634e2bbd72babda02ac4068629922a347",
+   "date": "2026-02-09",
+   "subject": "fix: update BarPlotSingle to conditionally use geom_text for flipped plots and adjust height/width calculations",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "72b588b7da12e3d697ebdda4f997dd4eaeca0a63",
+   "date": "2026-02-06",
+   "subject": "fix: update color handling in various plot functions to ensure consistent NA value representation",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "reason": null
+  },
+  {
+   "sha": "fdf44ff91593b29b90586cb8ea3e08ac9b8a6cde",
+   "date": "2026-02-06",
+   "subject": "fix: enhance palette_this function to support custom colors and NA handling",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "reason": null
+  },
+  {
+   "sha": "e168fb75370f930db44c9ed28d48a10fa6ab53d4",
+   "date": "2026-02-06",
+   "subject": "fix: add na.value parameter to scale_fill_manual in BarPlotSingle for consistent NA handling",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "reason": null
+  },
+  {
+   "sha": "329981bab8451e3e268143da18aad8ad58214b7b",
+   "date": "2026-02-06",
+   "subject": "fix: update check_keep_na and check_keep_empty functions to return named lists for better handling of NA and empty values",
+   "module": "R/utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "reason": null
+  },
+  {
+   "sha": "b3d0b70fb9f88f82768ba8ab031502e64f70f681",
+   "date": "2026-02-06",
+   "subject": "fix: update fill_by condition in BarPlotAtomic to handle missing values correctly",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "aadd4fceae6c9a1dd5b78bfdcf648533cc61c9f4",
+   "date": "2026-02-06",
+   "subject": "fix: update na.value parameter in scale_color_manual and scale_fill_manual for LinePlot to handle NA values consistently",
+   "module": "R/lineplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "reason": null
+  },
+  {
+   "sha": "c997d28a15347de87ac023574dcd38661c48eee8",
+   "date": "2026-02-06",
+   "subject": "fix: update breaks and limits parameters in scale_fill_manual for BarPlotSingle to use fill_vals",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "e57366eda064b72a3e5145a89f56b6d07693f783",
+   "date": "2026-02-06",
+   "subject": "fix: add na.value parameter to scale_color_manual and scale_fill_manual in LinePlot to keep na colors consistent",
+   "module": "R/lineplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_handles_custom_na_color_and_all_na_input",
+   "reason": null
+  },
+  {
+   "sha": "420d11dbac84a1564d338aed7b7898b2b6381369",
+   "date": "2026-02-06",
+   "subject": "feat: Allow continuous color mapping for BarPlot (#28)",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "8121781dd5b5f125565a53f374f51b00a837705b",
+   "date": "2026-02-06",
+   "subject": "feat: Allow continuous color mapping for SplitBarPlot (#28)",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "2436e0313141672bf17b24d8212a5399312b2091",
+   "date": "2026-01-27",
+   "subject": "fix: make sure keep_empty only works for DimPlot not FeatureDimPlot",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::keep_na_and_keep_empty_normalize_to_named_lists",
+   "reason": null
+  },
+  {
+   "sha": "cb2c22600db0a5e29f7b86756c9dcd1755dbedb6",
+   "date": "2026-01-12",
+   "subject": "fix: apply droplevels to split_by columns in multiple plot functions",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "47189f15e8be40d965ef6137a63735f14b1132cd",
+   "date": "2026-01-08",
+   "subject": "fix(docs): remove outdated link to all available palettes in documentation",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (palette link in roxygen)"
+  },
+  {
+   "sha": "e9f62e6e2fe4aa3506ea583334da33b600ac3ba6",
+   "date": "2026-01-08",
+   "subject": "fix(docs): update link format for all available palettes in palette_this documentation",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (palette link format in roxygen)"
+  },
+  {
+   "sha": "6711fa832a9a4c584b26d740326d2c8496bec6ea",
+   "date": "2026-01-08",
+   "subject": "fix(docs): update link to all available color palettes in basic design vignette",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: docs vignette link only"
+  },
+  {
+   "sha": "ec976d30181dfc05c5e7878b9a80ea4deb867883",
+   "date": "2026-01-07",
+   "subject": "fix(DimPlot): handle NA values in ordering for high-top and low-top options",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "reason": null
+  },
+  {
+   "sha": "3a34132be859754da3f4282bfa1ce5ffe914efd6",
+   "date": "2026-01-07",
+   "subject": "fix(RidgePlot): drop unused levels from split_by variable",
+   "module": "R/densityplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::split_by_plots_drop_unused_factor_levels",
+   "reason": null
+  },
+  {
+   "sha": "f1a062761b1e3f4270e38854a34e5c11ac205493",
+   "date": "2026-01-07",
+   "subject": "Add beeswarm plot support to BoxPlot and ViolinPlot (#26)",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "a0ad354e3a0d2d274b65f64ffaba805fa9c9e2b9",
+   "date": "2025-12-10",
+   "subject": "fix(boxviolinplot): make sig_labelsize relative to theme base_size",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "c78375b7b88701ec654bf01eacb6a85b223f2764",
+   "date": "2025-11-29",
+   "subject": "fix(list_fonts): exclude font families without a Regular face",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": null,
+   "reason": "font-family filtering depends on system fonts; no stable offline invariant"
+  },
+  {
+   "sha": "8ff2b7d85c98852c07c6cd76f5d09401fee309df",
+   "date": "2025-11-25",
+   "subject": "fix(velocityplot): update ggplot2 version check for arrow length handling (#19, #22)",
+   "module": "R/velocityplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::velocity_stream_scales_linewidth_not_size",
+   "reason": null
+  },
+  {
+   "sha": "37887b9aa68499f21d8ed318cb44fcf6460b03de",
+   "date": "2025-11-25",
+   "subject": "fix(network): update ggplot2 version check for link_type_by support (#21)",
+   "module": "R/network.R",
+   "kind": "code",
+   "test": null,
+   "reason": "ggplot2 version compatibility check only"
+  },
+  {
+   "sha": "9673e9f9d3a81bfaf18a7bdcd8d2962be0e28147",
+   "date": "2025-11-17",
+   "subject": "fix(boxviolinplot): skip processing for data frames with less than 2 rows",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "0f7a464d6ae0c73be2a806d50c4820c8f13eab44",
+   "date": "2025-11-14",
+   "subject": "fix(box/violinplot): comment out error message for group_by comparisons",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "2e9c607168b5f2ac192cab0046747dff1c3bd2cd",
+   "date": "2025-11-05",
+   "subject": "fix(GSEASummaryPlot): remove debug print statement",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::gsea_summary_plot_handles_all_insignificant_terms",
+   "reason": null
+  },
+  {
+   "sha": "0a5c65d33421a73c76d2a5e205c37d328e812d40",
+   "date": "2025-10-28",
+   "subject": "fix(prepare_fgsea_result): correct NES NA handling and add print statement",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_fgsea_result_normalizes_columns_and_na_values",
+   "reason": null
+  },
+  {
+   "sha": "64ec337f8557be442b7e37fbabbe393ec77edd34",
+   "date": "2025-10-21",
+   "subject": "fix(prepare_fgsea_result): handle NA values in p.adjust and NES columns",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_fgsea_result_normalizes_columns_and_na_values",
+   "reason": null
+  },
+  {
+   "sha": "73ca1f0d39732c46530660185e99be7a49b47537",
+   "date": "2025-10-12",
+   "subject": "fix(heatmap): fix default dot size data for flipped plot",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "1fed7e40e90e694abb79796738f14c542476330a",
+   "date": "2025-10-12",
+   "subject": "fix(heatmap): optimize data grouping and processing for dot_size",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "bdeb52e3b46892b9643de5b615048aae06090935",
+   "date": "2025-10-11",
+   "subject": "fix(heatmap): ensure grouping retains all levels",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "0f42dafc5aba3e209ab7fdf1c7e8b31939192c6f",
+   "date": "2025-10-11",
+   "subject": "fix(volcanoplot): use parameter linewidth for cutoffs instead of deprecated size",
+   "module": "R/volcanoplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::volcano_cutoff_lines_use_linewidth_parameter",
+   "reason": null
+  },
+  {
+   "sha": "ea43f74b35c8c32700eab737bb7e2474ff326ca2",
+   "date": "2025-10-11",
+   "subject": "fix(heatmap): preserve the column/row order if given as factor in long form",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "26fa9b5475ad3b3221af6faeeccd394ec0893a64",
+   "date": "2025-10-09",
+   "subject": "fix(heatmap): prevent double printing in pkgdown with return_grob flag",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "printing/return_grob behavior for pkgdown only"
+  },
+  {
+   "sha": "665c076298420c7851cb5c606618ac5c46807120",
+   "date": "2025-10-09",
+   "subject": "fix(heatmap): update viewport handling for pie and boxviolin layers",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual grob viewport handling for pie/boxviolin layers only"
+  },
+  {
+   "sha": "eb454e68eb7545fa6486406c0f52fa6bb382a0a1",
+   "date": "2025-10-08",
+   "subject": "fix(boxviolinplot): enhance pairwise comparison handling when tests fail",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "cffd200e459c752dcf8bd2e295f620b13ba484d3",
+   "date": "2025-10-08",
+   "subject": "fix(heatmap): prevent double printing in pkgdown with ggplot2 >= 4",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "printing/return_grob behavior for ggplot2 v4 only"
+  },
+  {
+   "sha": "8a7128956a7d20fa573eba0dc02cfe70ee279404",
+   "date": "2025-10-08",
+   "subject": "feat(RadarPlot/SpiderPlot): add background color and transparency options and fix radial grid lines across y=0",
+   "module": "R/radarplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual background color/alpha and radial grid styling only"
+  },
+  {
+   "sha": "f0eb725e44737fae08bbc14674ce34a9a909c7cf",
+   "date": "2025-10-07",
+   "subject": "fix(barplot): correct label positioning and scaling in BarPlotGrouped",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "dec10724c9f29952f96b8b99f6befa340e24bf15",
+   "date": "2025-09-24",
+   "subject": "fix(dotplot): update color handling in DotPlotAtomic function due to ggplot2 v4",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "1fbea49220d8d088be696cc8bda7d608fd8a4968",
+   "date": "2025-09-15",
+   "subject": "fix(Heatmap): update return_grob logic for ggplot2 v4 compatibility",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "printing/return_grob behavior for ggplot2 v4 only"
+  },
+  {
+   "sha": "a3bbd364912bc5a696c70f6f153a6d496e745ba3",
+   "date": "2025-09-15",
+   "subject": "fix(BarPlot): adjust label_nudge parameter for bar plot functions",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "64d8febc987fced8a2e2532c0de01d9046957432",
+   "date": "2025-09-07",
+   "subject": "fix(Heatmap): update return_grob logic to adopt ggplot2 v4 (#20)",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "printing/return_grob behavior for ggplot2 v4 only"
+  },
+  {
+   "sha": "1f27937b87124d8ece347596fc1ffc1507de836f",
+   "date": "2025-08-29",
+   "subject": "fix(CorPlot): handle when x has zero stard variation (#23)",
+   "module": "R/corplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::corplot_handles_zero_variance_columns",
+   "reason": null
+  },
+  {
+   "sha": "3a5f485009d5e4c35f7969012fce04f690d7d139",
+   "date": "2025-08-22",
+   "subject": "fix(gsea): handle zero normalization in running enrichment score calculation",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::gsea_running_score_is_finite_even_with_zero_ranks",
+   "reason": null
+  },
+  {
+   "sha": "db993b1df10a5ba9200fdca840c5f1d6357b214b",
+   "date": "2025-08-06",
+   "subject": "fix(heatmap): ensure grouping retains all levels in pie chart data",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "99cbfcc2753b6bfc581fbd0c29748fa689e8e3cb",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): fix comparisons when there is only one group in a `x`",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "5a36ec9fa9021e40faaa1247f520f6a35bbbcd79",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): fix sort_x not working as expected (#12)",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "dfba58c8c2926d4bb3e5f5a3d35fdaf05739a9e3",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): fix when failure of some tests causing all failure of tests at x",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "419af4ff9d50401a381a03ca8dbecf47c2451261",
+   "date": "2025-08-04",
+   "subject": "chore: remove names of palettes (#13)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: palette names removal docs only"
+  },
+  {
+   "sha": "d8ac316ed5a4997bbb58e262020a9b28f5f4d9b8",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): default jitter_height to 0 to avoid misleading y values of data points (#14)",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "1c5aa2114d1c8bfb1af487665bb66f98994f405e",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): fix error when facetting by two variables (#11)",
+   "module": "R/utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::facet_plot_supports_two_facet_variables",
+   "reason": null
+  },
+  {
+   "sha": "bee40cbb704f6ce8e47809921a826e4836abb8e4",
+   "date": "2025-08-04",
+   "subject": "fix(BoxPlot/ViolinPlot): fix error when y_max is given as `qXX` (#10)",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "f085681b6293945abbe5f94fec9f7aa23860fa73",
+   "date": "2025-07-25",
+   "subject": "fix(heatmap): correct factor levels assignment for rows in process_heatmap_data",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "495c50f22896b736a4a9dd9e06c94dbf5ba37f45",
+   "date": "2025-07-18",
+   "subject": "fix(docs): update link to all available palettes in documentation",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (palette link in roxygen)"
+  },
+  {
+   "sha": "bf7a804f6f16c5c35430988e6a5d7168d71d4ab5",
+   "date": "2025-07-03",
+   "subject": "fix(Heatmap): respect the order by the levels of rows_by, columns_by, rows_split_by and columns_split_by",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "fccb574c408f5f93f3ed7115202be0786a27750f",
+   "date": "2025-07-03",
+   "subject": "fix(Heatmap): fix handling of identical rows_name and columns_name",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "296728615fe86ac5a327d7336ac0929b9bcd28a8",
+   "date": "2025-07-03",
+   "subject": "fix(Heatmap): prevent error when rows_by and columns_by are identical and not NULL",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "fdf365497f520defe96c415979d389d0b5214bfe",
+   "date": "2025-07-03",
+   "subject": "fix(Heatmap): fix flipping with splits",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual flip layout with splits only"
+  },
+  {
+   "sha": "15ce4954730857e7aeb49c2d12adc22d97d9009f",
+   "date": "2025-07-02",
+   "subject": "fix(Heatmap): ensure group_by retains all levels with .drop = FALSE",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "71f30f4c7ad6f26d25c471f94273e7f3a32086fd",
+   "date": "2025-07-02",
+   "subject": "fix(Heatmap): allow identical rows_name and columns_name",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "811a04674d060783cfeeee37bdeb88113151a9bb",
+   "date": "2025-06-30",
+   "subject": "fix(Box/ViolinPlot): fix trend_color not working without group_by",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "1a78fc8556d3f3cd93912e5544d47f67e13462d4",
+   "date": "2025-06-26",
+   "subject": "feat(DimPlot/FeatureDimPlot): add order parameter to control point ordering in plots (pwwang/scplotter#29)",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "reason": null
+  },
+  {
+   "sha": "3f14ca9d34d039a55f99516d30d1ef40941fabf0",
+   "date": "2025-06-24",
+   "subject": "fix(DimPlot): fix when highlight is given as indexes but rownames are provided in data",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "reason": null
+  },
+  {
+   "sha": "10ca451b39487757e64c8807230db77d1d61e109",
+   "date": "2025-06-16",
+   "subject": "style(SpatShapesPlot): fix argument list for generic function",
+   "module": "R/spatialplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "SpatShapesPlot S3 generic argument-list style fix only"
+  },
+  {
+   "sha": "de0e69d96f6aea260ede24c07cb66f7d6248e2f8",
+   "date": "2025-06-14",
+   "subject": "fix(SpatPointsPlot): fix scale when rasterized when shape has border",
+   "module": "R/spatialplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual raster border scaling only"
+  },
+  {
+   "sha": "4c2f279288b531f1c3a5f18b2429f7b5566a94ae",
+   "date": "2025-05-31",
+   "subject": "fix(spatialplot): fix border_alpha not working",
+   "module": "R/spatialplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual border alpha styling only"
+  },
+  {
+   "sha": "5becd2abc42945ffb6ea18913201e6fe3d75b8b2",
+   "date": "2025-05-23",
+   "subject": "fix(dimplot): force label to TRUE when label_repel or label_insitu is TRUE",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_highlight_indices_use_provided_rownames",
+   "reason": null
+  },
+  {
+   "sha": "e9148cd0b3598b63333b8593095935b218cd33e8",
+   "date": "2025-05-22",
+   "subject": "fix(ROCCurve): show multiple cutoffs if detected and attach cutoffs info as an attribute of plot",
+   "module": "R/roccurve.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::roccurve_cutoffs_computed_for_non_binary_truth_labels",
+   "reason": null
+  },
+  {
+   "sha": "098ee7c79988f3d88ed9a813cdceeff89a71be87",
+   "date": "2025-05-20",
+   "subject": "fix(Heatmap): fix row_names_max_width not working when plot is flipped",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual row-name max width when flipped only"
+  },
+  {
+   "sha": "491d92a7680f3db219f55349835c5175722e4780",
+   "date": "2025-05-19",
+   "subject": "fix(Heatmap): set default max width for row names if not specified in case row names are too long",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual default row-name max width layout only"
+  },
+  {
+   "sha": "133a9965bc725875e326712d9078950946d21610",
+   "date": "2025-05-17",
+   "subject": "fix(prepare_fgsea_result): handle leadingEdge as character",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_fgsea_result_normalizes_columns_and_na_values",
+   "reason": null
+  },
+  {
+   "sha": "ef4cb61a35d987d718c0bc6269353ac0c6f1521b",
+   "date": "2025-05-16",
+   "subject": "fix(VennDiagram): update 'in_form' parameter to accept multiple data types",
+   "module": "R/venndiagram.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::venn_diagram_formats_prepare_to_venn_plot_data",
+   "reason": null
+  },
+  {
+   "sha": "9d4c46b12db19545e93246463bc4169ac5712c85",
+   "date": "2025-05-14",
+   "subject": "fix(ROCCurve): fix error when multiple cutoff points detected by given cutoffs_at methods",
+   "module": "R/roccurve.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::roccurve_cutoffs_computed_for_non_binary_truth_labels",
+   "reason": null
+  },
+  {
+   "sha": "3e12833f68d4b42cbe203e370389fbc365d4218e",
+   "date": "2025-05-14",
+   "subject": "fix(GSEASummaryPlot): fix when all terms are insignificant",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::gsea_summary_plot_handles_all_insignificant_terms",
+   "reason": null
+  },
+  {
+   "sha": "e8e2070af256d313d556ef9555c099a0dc266e56",
+   "date": "2025-05-14",
+   "subject": "fix(GSEASummaryPlot): fix the order of the rows of the plot to align with fgsea table plot",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::gsea_summary_plot_handles_all_insignificant_terms",
+   "reason": null
+  },
+  {
+   "sha": "d8b6f9c3585683f7dd1e00c666ac0d7248490052",
+   "date": "2025-04-18",
+   "subject": "fix(ScatterPlot): adjust legend display logic for border and fill colors",
+   "module": "R/scatterplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual ScatterPlot legend styling only"
+  },
+  {
+   "sha": "caefc103a180aa9fdef585d9bbd288865086b11b",
+   "date": "2025-04-14",
+   "subject": "fix(EnrichMap): ensure geneID is unlisted for accurate weight calculation in edges",
+   "module": "R/enrich.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "reason": null
+  },
+  {
+   "sha": "357c7a7d4199f7fbe6677ff52311e607049cda22",
+   "date": "2025-04-12",
+   "subject": "fix(BoxViolinPlotAtomic): enforce 'sig_label' constraints for multiple group comparisons",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::boxviolin_plot_handles_constant_group_comparisons",
+   "reason": null
+  },
+  {
+   "sha": "3c13c6dce74f265a714aa5b533c7b577cfcc15c4",
+   "date": "2025-04-11",
+   "subject": "fix(Heatmap): allow irregular characters in `name` argument",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "2ceb6ed5477da1ef35456a9bade578782ada0077",
+   "date": "2025-04-07",
+   "subject": "fix(DensityPlot): fix unnecessary message about binwidth",
+   "module": "R/densityplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "suppress informational DensityPlot binwidth message only"
+  },
+  {
+   "sha": "203c2ea85e75eea2b5a50cab40d8a1e3e2e69b59",
+   "date": "2025-04-07",
+   "subject": "fix(heatmap): fix colors for series annotations",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual Heatmap series annotation colors only"
+  },
+  {
+   "sha": "caee24381042cd22d00a18048e265a85b5f4e629",
+   "date": "2025-04-07",
+   "subject": "fix: fix r-check when _R_CHECK_DEPENDS_ONLY_ is true",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "R CMD check DEPENDS_ONLY namespace import fix only"
+  },
+  {
+   "sha": "4b349aae4faab4eb36dce99f228173fa6019ee17",
+   "date": "2025-04-07",
+   "subject": "fix(heatmap): ensure palette colors are passed as a list in plotting functions",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual Heatmap series palette color list conversion only"
+  },
+  {
+   "sha": "b0d2eb6a229f5a8a102597e9af06979d2799dd91",
+   "date": "2025-04-05",
+   "subject": "fix: fix r-check when _R_CHECK_DEPENDS_ONLY_ is true",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "R CMD check DEPENDS_ONLY namespace import fix only"
+  },
+  {
+   "sha": "5af82da8e0b8e4956aeb4f93355ccdcfa55e6f50",
+   "date": "2025-04-02",
+   "subject": "fix(BarPlot): fix label not working when y is not specified",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "553e5c3bc006ec4fb14f946d166dbbd8bef735cd",
+   "date": "2025-04-01",
+   "subject": "fix: handle named colors when reversing the color palette in palette_this()",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_preserves_named_custom_colors_and_reverses_values",
+   "reason": null
+  },
+  {
+   "sha": "fe60cfafb79b05ce59d9414766a0bfea17c7ef76",
+   "date": "2025-03-31",
+   "subject": "fix(heatmap): fix error when legend.position is set to 'none'",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap legend.position=none rendering fix only"
+  },
+  {
+   "sha": "2046aee3ee214836dc587957c42d7e860731a25c",
+   "date": "2025-03-31",
+   "subject": "fix(heatmap): ensure 'columns_by' is factorized before split",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "5e5a095b923b17acc4ae4626353e3b124e95f828",
+   "date": "2025-03-15",
+   "subject": "fix(ROCCurve): fix cutoffs_at not working when truth_by values are not 0/1.",
+   "module": "R/roccurve.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::roccurve_cutoffs_computed_for_non_binary_truth_labels",
+   "reason": null
+  },
+  {
+   "sha": "acf5dad1d3fc65734b80a4f7a279e1f098cc332a",
+   "date": "2025-01-13",
+   "subject": "fix: fix wrong position of labels of Heatmap with cell_type = \"label\"",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual Heatmap label cell positioning only"
+  },
+  {
+   "sha": "185da6a21087fc3d8e27ddbd83e8f4087d1a83ca",
+   "date": "2025-01-11",
+   "subject": "fix: improve links guide handling in SankeyPlot for better color differentiation",
+   "module": "R/sankeyplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual SankeyPlot links guide handling only"
+  },
+  {
+   "sha": "0b9ad4d26ebec9cd0d19dc1ea84553008827d980",
+   "date": "2024-12-30",
+   "subject": "fix: fix wrong labels for faceted pie chart",
+   "module": "R/piechart.R",
+   "kind": "code",
+   "test": null,
+   "reason": "PieChart faceted label rendering/positioning only"
+  },
+  {
+   "sha": "9b4c9c37e850341740478be70785da322ebbf205",
+   "date": "2024-11-21",
+   "subject": "feat: support named palcolor and keep the order (pwwang/scplotter#12)",
+   "module": "R/theming.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_theming.R::palette_this_preserves_named_custom_colors_and_reverses_values",
+   "reason": null
+  },
+  {
+   "sha": "38fc906ca73f0eae2812b05762e43b68956b4c24",
+   "date": "2024-11-21",
+   "subject": "docs: fix multiple palcolor example for `ScatterPlot`",
+   "module": "R/lineplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (palcolor example)"
+  },
+  {
+   "sha": "85b82359413c992ae94a304077d99f4c0ec824be",
+   "date": "2024-11-21",
+   "subject": "fix: rename 'add_lines' to 'add_bars' in `CorPairsPlot` (#6)",
+   "module": "R/corplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "CorPairsPlot parameter rename compatibility only"
+  },
+  {
+   "sha": "6efc1d290b8efb314a2e5cded987a9c30efd8e8b",
+   "date": "2024-11-18",
+   "subject": "fix: fix color_by being a column for VolcanoPlot",
+   "module": "R/volcanoplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::volcano_highlight_rows_follow_highlight_selection",
+   "reason": null
+  },
+  {
+   "sha": "aeffa2e1ebc219ac99cf4f0590b4246e90829e34",
+   "date": "2024-11-08",
+   "subject": "fix: fix creating annotations for Heatmap",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Heatmap annotation layer construction visual only"
+  },
+  {
+   "sha": "d4d49c44b2c4bbe2f4f33b9b35272a7617a49bc8",
+   "date": "2024-11-07",
+   "subject": "docs: fix links in README.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: README link documentation only"
+  },
+  {
+   "sha": "0026138fd24cb274d53f66063bb7b2cdcbf4ea25",
+   "date": "2024-11-06",
+   "subject": "fix: fix problem with VolcanoPlot labels (#3)",
+   "module": "R/volcanoplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::volcano_highlight_rows_follow_highlight_selection",
+   "reason": null
+  },
+  {
+   "sha": "2cb5862e29251c9168d7dec41fb1c6d3846fac04",
+   "date": "2024-11-02",
+   "subject": "fix: add Count to data in PrepareEnrichrResult",
+   "module": "R/enrich.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "reason": null
+  },
+  {
+   "sha": "fce840669249156fc454a6c73067e46ce659bfa8",
+   "date": "2024-11-02",
+   "subject": "fix: fix calculating GeneRatio and BgRatio in PrepareEnrichrResult",
+   "module": "R/enrich.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "reason": null
+  },
+  {
+   "sha": "242730566488c6e49ef2dd6b3ee9d7c72dcd18c2",
+   "date": "2024-11-02",
+   "subject": "fix: fix wrong column names in PrepareEnrichrResult",
+   "module": "R/enrich.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::prepare_enrichr_result_preserves_ratios_and_counts",
+   "reason": null
+  },
+  {
+   "sha": "edf125914f7621b2b74307e83b69afe9b4c2650b",
+   "date": "2024-11-01",
+   "subject": "style: fix cran submission (remove examples for internal functions)",
+   "module": "R/utils.R",
+   "kind": "code",
+   "test": null,
+   "reason": "style/docs only (CRAN examples for internal functions)"
+  },
+  {
+   "sha": "df1d01c77a68784ba2d8991370bcc1457830b730",
+   "date": "2024-10-31",
+   "subject": "fix: fix #2 for UpsetPlot",
+   "module": "R/upsetplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "UpsetPlot intersection/legend rendering fix only"
+  },
+  {
+   "sha": "e8fd8fbbac223e042c60260c92b11fe0bf41c7be",
+   "date": "2024-10-29",
+   "subject": "style: fix cran submission",
+   "module": "R/boxviolinplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "style/CRAN submission cleanup only"
+  },
+  {
+   "sha": "1885016ea43b1f5470b5a844121ec0e84a62fc24",
+   "date": "2024-10-28",
+   "subject": "fix(Heatmap): fix where are NAs in labels",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "faf10f138338c004bd6993d7af96bcb00797119e",
+   "date": "2024-10-25",
+   "subject": "style: fix package title in DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: package title style only"
+  },
+  {
+   "sha": "829f5d4b5fb1e3aea0f7a54c382e26dc29fb6063",
+   "date": "2024-10-25",
+   "subject": "style: fix cran submission",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "noncode: CRAN submission style only"
+  },
+  {
+   "sha": "fb26648b6706082f935a69fea10b4aeef7ca07e1",
+   "date": "2024-10-17",
+   "subject": "fix: fix extra theme_args not supported by some themes.",
+   "module": "R/network.R",
+   "kind": "code",
+   "test": null,
+   "reason": "theme_args extra-argument compatibility only"
+  },
+  {
+   "sha": "fa521d18a003826bd7b8939b885bbe474fbea438",
+   "date": "2024-10-17",
+   "subject": "fix: fix when x or y has multiple columns for DotPlot family",
+   "module": "R/dotplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "77c6fdd91f76e142a36283a52316b37cf642ad33",
+   "date": "2024-10-17",
+   "subject": "fix: fix duplicate levels in nodes_by for SankeyPlot",
+   "module": "R/sankeyplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "SankeyPlot duplicate node level deduplication visual only"
+  },
+  {
+   "sha": "92e7962d880218f291a306829aad201b61e4cccf",
+   "date": "2024-10-16",
+   "subject": "fix: fix error when multiple split_by columns are provided",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "e74307b12c4ca1648b4904d7eed1707d5ac282b8",
+   "date": "2024-10-16",
+   "subject": "style: fix arrow not imported in DimPlot",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "style/NAMESPACE arrow import only"
+  },
+  {
+   "sha": "51ad090531804ca1cdbfc676569f0abfdca6c1d8",
+   "date": "2024-10-14",
+   "subject": "fix: fix item order for row annotation",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "8116b8c222b19dc3bc9c93783c7977591da2ff82",
+   "date": "2024-10-14",
+   "subject": "fix: fix columns_name not availabe for Heatmap",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "f212727bbf062d624cd031c987bd0ce4ac520dfd",
+   "date": "2024-10-13",
+   "subject": "style: fix R CMD check issues",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "style/R CMD check issues only"
+  },
+  {
+   "sha": "93c770f27a3181d10f34fac20c03504b500a1003",
+   "date": "2024-10-11",
+   "subject": "fix: fix duplicated colorbar in ScatterPlot",
+   "module": "R/scatterplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual ScatterPlot colorbar duplication styling only"
+  },
+  {
+   "sha": "6d9de235c514556e66fc03f8304de1b853b5675e",
+   "date": "2024-10-08",
+   "subject": "fix: fix facet_scales not found in BarPlot",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::barplot_handles_multiple_x_columns_and_default_labels",
+   "reason": null
+  },
+  {
+   "sha": "6d02bcecd3f6f5f5ca451b5225f93d9af5610377",
+   "date": "2024-10-04",
+   "subject": "fix: fix plotting NA values in DimPlot",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::dimplot_order_places_na_last_for_high_and_low_top",
+   "reason": null
+  },
+  {
+   "sha": "3c315c4d1e52eb542488f351a784c75a58b748d5",
+   "date": "2024-10-01",
+   "subject": "fix: fix frac calculation when multiple columns_by are given",
+   "module": "R/heatmap.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::heatmap_data_processing_validates_and_preserves_structure",
+   "reason": null
+  },
+  {
+   "sha": "cded6b751e5f7adc0766af038a39b3cff7fd022d",
+   "date": "2024-10-01",
+   "subject": "fix: improve cutoff calculation in DimPlot and Heatmap",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "8e04705ec52fcba916c7cb70e0bd2404cb5d4b33",
+   "date": "2024-09-30",
+   "subject": "fix: improve cutoff calculation in DimPlot",
+   "module": "R/dimplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::continuous_color_scale_has_finite_monotone_limits",
+   "reason": null
+  },
+  {
+   "sha": "31763c7362c3ae813ba788528c3cce9e278d8816",
+   "date": "2024-09-29",
+   "subject": "fix: fix group_by argument being overwritten by dplyr::group_by",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_plots.R::areaplot_completes_missing_x_group_combinations",
+   "reason": null
+  },
+  {
+   "sha": "bcd48cad965b90a8d2f1b7baeecef269e9e7fad8",
+   "date": "2024-09-29",
+   "subject": "fix: fix hjust and vjust for RidgePlot",
+   "module": "R/densityplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual RidgePlot axis text hjust/vjust only"
+  },
+  {
+   "sha": "91ccf2bebc023c7bc08a097d3c10cb0595bd3e63",
+   "date": "2024-09-29",
+   "subject": "fix: fix facet scales free not working",
+   "module": "R/barplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::facet_plot_supports_two_facet_variables",
+   "reason": null
+  },
+  {
+   "sha": "67893e984bb4867d0f17acf4e1f35522498ffa06",
+   "date": "2024-09-28",
+   "subject": "enh: recalculate the width/height for faceted plots taking merged legends into account; fix legend without colors when keep_empty is TRUE for empty values",
+   "module": "R/areaplot.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::combine_plots_dimensions_scale_by_grid_layout",
+   "reason": null
+  },
+  {
+   "sha": "ac8c61d14c596fb213a343a89dcb684082998404",
+   "date": "2024-09-25",
+   "subject": "docs: update package description with URLs and bug report link",
+   "module": "R/upsetplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "docs only (package description URLs)"
+  },
+  {
+   "sha": "c84119fa5083a20ffc02a93cb33f58f6c521efe5",
+   "date": "2024-09-25",
+   "subject": "fix(SankeyPlot): fix wrong label position",
+   "module": "R/sankeyplot.R",
+   "kind": "code",
+   "test": null,
+   "reason": "visual SankeyPlot label position only"
+  },
+  {
+   "sha": "a84951a7ccaa63a0d40d191b309b73c8e960316a",
+   "date": "2024-09-10",
+   "subject": "fix: fix dimension calculation when combining plots",
+   "module": "R/utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property_utils.R::combine_plots_dimensions_scale_by_grid_layout",
+   "reason": null
+  }
+ ]
+}
