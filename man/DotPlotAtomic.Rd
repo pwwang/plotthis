@@ -90,7 +90,7 @@ Default: \code{FALSE}.}
 \item{size_by}{A character string naming a numeric column whose values
 control dot size. When \code{NULL} (the default), the per-combination
 observation count is computed automatically (via \code{dplyr::summarise(n =
-  n())}) and used as the size variable. If \code{fill_by} is also present,
+n())}) and used as the size variable. If \code{fill_by} is also present,
 the first value of \code{fill_by} per combination is retained with a
 warning. A single numeric value is also accepted and sets a constant dot
 size (used by \code{ScatterPlot}).}

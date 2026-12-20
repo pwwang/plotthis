@@ -43,7 +43,7 @@ palette_this(
 \item{NA_color}{Color assigned to NA if NA_keep is \code{TRUE}.}
 
 \item{transparent}{Whether to make the colors transparent when alpha < 1.
-When \code{TRUE}, \code{\link[ggplot2:reexports]{ggplot2::alpha()}} is used to make the colors transparent.
+When \code{TRUE}, \code{\link[ggplot2:alpha]{ggplot2::alpha()}} is used to make the colors transparent.
 Otherwise, \code{adjcolors} is used to adjust the colors based on the alpha. The color will be not be actually transparent.
 For example, \code{ggplot2::alpha("red", 0.5) == "#FF000080"}; while \code{adjcolors("red", 0.5) == "#FF8080"}.}
 }
