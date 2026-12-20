@@ -27,3 +27,5 @@
 ^.+\.pdf$
 ^\.codegraph\/.*
 ^\.codegraph$
+^\benchmarks\/.*
+^\benchmarks$
