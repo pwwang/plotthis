@@ -17,7 +17,7 @@ matrix-structured data."><meta property="og:image" content="https://pwwang.githu
 
     <a class="navbar-brand me-2" href="../index.html">plotthis</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -392,7 +392,15 @@ is shown automatically when the <code>label</code> function returns a
 <dt id="arg-mark">mark<a class="anchor" aria-label="anchor" href="#arg-mark"></a></dt>
 <dd><p>A function to compute mark symbols when
 <code>cell_type = "mark"</code> (or <code>"label+mark"</code>).  Same dispatch
-contract as <code>label</code>.</p></dd>
+contract as <code>label</code>.  The returned mark string must be a
+supported mark type: the primitives <code>-</code>, <code>|</code>, <code>+</code>,
+<code>/</code>, <code>\</code>, <code>x</code>, <code>o</code>, <code>()</code>, <code>&lt;&gt;</code> and
+<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>.  A primitive can be wrapped in <code>[]</code>, <code>()</code>,
+<code>&lt;&gt;</code> or <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> to add a border shape, and wrappers can be
+nested, for example <code>"[x]"</code>, <code>"(o)"</code>, <code>"&lt;+&gt;"</code> or
+<code>"[(|)]"</code>.  <code>"*"</code> is not a valid mark type.  See the
+<strong>Supported mark types</strong> section of
+<code><a href="HeatmapAtomic.html">HeatmapAtomic</a></code> for the full list of combinations.</p></dd>
 
 
 <dt id="arg-mark-color">mark_color<a class="anchor" aria-label="anchor" href="#arg-mark-color"></a></dt>
