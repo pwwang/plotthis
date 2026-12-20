@@ -1,5 +1,25 @@
 # Changelog
 
+## Version 0.14.3
+
+- chore: update Roxygen version and remove outdated note in DESCRIPTION
+- fix: fix regex patterns for benchmarks directory in .Rbuildignore
+
+## Version 0.14.2
+
+- \#33
+- perf: memoize theme construction and lazy-load 8 small plotting
+  imports in plotthis (theme_this ~51x faster, load ~1.5x)
+  ([\#34](https://github.com/pwwang/plotthis/issues/34))
+- test: add property tests for historical bug fixes
+  ([\#35](https://github.com/pwwang/plotthis/issues/35))
+- test: implicit invariants audit: proofs, argued-only invariants and
+  minimized counterexamples
+  ([\#36](https://github.com/pwwang/plotthis/issues/36))
+- docs(Heatmap): document supported mark types for the mark parameter
+  ([\#37](https://github.com/pwwang/plotthis/issues/37))
+- chore: add benchmarks directory to .Rbuildignore
+
 ## Version 0.14.1
 
 CRAN release: 2026-11-06
